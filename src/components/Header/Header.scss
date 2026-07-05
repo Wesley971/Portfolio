@@ -1,124 +1,186 @@
 @use "../../styles/variables" as *;
 
-.header {
-  background: $gradient-primary;
-  color: $color-lilac; /* Couleur du texte légèrement transparente */
-  padding: $space-sm 0;
+.rail {
+  position: static;
   display: flex;
-  justify-content: space-between;
+  flex-direction: row;
   align-items: center;
+  justify-content: space-between;
+  gap: $space-md;
   width: 100%;
-  position: fixed;
-  top: 0;
-  z-index: 1000; /* Assurez-vous que le header reste au-dessus des autres éléments */
-  transition: box-shadow 0.3s ease; /* Transition pour l'effet au survol */
+  padding: $space-sm $space-md;
+  background: $color-void;
+  border-bottom: 1px solid rgba($color-indigo, 0.5);
+  z-index: 1000;
 }
 
-.header:hover {
-  box-shadow: $shadow-soft; /* Légère élévation au survol, header toujours visible par défaut */
+.rail-brand {
+  display: flex;
+  align-items: baseline;
+  gap: $space-sm;
+  min-width: 0;
 }
 
-.header .logo p {
+.rail-wordmark {
   font-family: $font-heading;
-  font-size: $font-size-h3;
+  font-style: italic;
   font-weight: 600;
-  margin: 0;
+  font-size: 1.15rem;
+  color: $color-lilac;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
-.header nav ul {
+.rail-role {
+  font-family: $font-mono;
+  font-size: $font-size-mono;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba($color-lilac, 0.55);
+  white-space: nowrap;
+  display: none;
+}
+
+.rail-nav ul {
   list-style: none;
   display: flex;
-  gap: $space-sm;
+  gap: $space-md;
   margin: 0;
   padding: 0;
-  font-size: 1.3rem;
 }
 
-.header nav ul li {
-  display: inline;
-}
-
-.header nav ul li a {
-  color: $color-lilac; /* Couleur du texte légèrement transparente */
+.rail-nav a {
+  display: flex;
+  align-items: center;
+  gap: $space-xs;
+  font-family: $font-mono;
+  font-size: $font-size-mono;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba($color-lilac, 0.75);
   text-decoration: none;
-  font-weight: bold;
-  padding: $space-xs $space-sm;
-  transition: color 0.3s ease;
-  position: relative;
+  transition: color 0.2s ease;
 }
 
-.header nav ul li a::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  height: 8px;
-  width: 0;
-  background-color: $color-lilac; /* Couleur de la ligne */
-  transition: width 0.3s ease-in-out;
-  border-radius: 25px;
+.rail-nav a .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  background: transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  flex-shrink: 0;
 }
 
-.header nav ul li a:hover::after {
-  width: 100%;
+.rail-nav a:hover {
+  color: $color-lilac;
 }
 
-/* Média queries pour la réactivité */
-@include desktop {
-  .header {
-    padding: $space-sm 0;
-  }
-
-  .header nav ul {
-    gap: $space-xs;
-    font-size: 1.1rem;
-  }
+.rail-nav a.active {
+  color: $color-lilac;
 }
 
-@include tablet {
-  .header {
-    flex-direction: column;
-    padding: $space-sm 0;
-    position: relative;
-  }
+.rail-nav a.active .dot {
+  background: $color-ember;
+  border-color: $color-ember;
+}
 
-  .header .logo p {
-    margin-bottom: $space-sm;
-    color: $color-white;
-  }
+.rail-status {
+  display: flex;
+  align-items: center;
+  gap: $space-xs;
+  font-family: $font-mono;
+  font-size: $font-size-mono;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba($color-lilac, 0.6);
+  white-space: nowrap;
+}
 
-  .header nav ul {
-    flex-direction: column;
-    align-items: center;
-    gap: $space-xs;
-  }
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: $color-ember;
+  flex-shrink: 0;
+  animation: status-pulse 2.4s ease-in-out infinite;
+}
 
-  .header nav ul li {
-    display: block;
-  }
+@keyframes status-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba($color-ember, 0.45); }
+  50% { box-shadow: 0 0 0 5px rgba($color-ember, 0); }
+}
 
-  .header nav ul li a {
-    font-size: 1rem;
-    color: $color-white;
+@include reduced-motion {
+  .status-dot {
+    animation: none;
   }
 }
 
 @include mobile {
-  .header {
-    padding: $space-xs 0;
-    position: relative;
+  .rail-status span:not(.status-dot) {
+    display: none;
+  }
+}
+
+@include tablet-up {
+  .rail {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    width: $rail-width;
+    height: 100vh;
+    padding: $space-lg $space-sm;
+    border-bottom: none;
+    border-right: 1px solid rgba($color-indigo, 0.5);
   }
 
-  .header nav ul {
-    font-size: 0.9rem;
+  .rail-brand {
+    flex-direction: column;
+    align-items: center;
+    gap: $space-sm;
   }
 
-  .header nav ul li a {
-    padding: $space-xs;
-    color: $color-white;
+  .rail-wordmark {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 1.35rem;
+    letter-spacing: 0.02em;
   }
 
-  .header nav ul li a::after {
-    height: 4px;
+  .rail-role {
+    display: block;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+
+  .rail-nav ul {
+    flex-direction: column;
+    align-items: center;
+    gap: $space-lg;
+  }
+
+  .rail-nav a {
+    flex-direction: column;
+    gap: $space-xs;
+  }
+
+  .rail-nav a span:not(.dot) {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+
+  .rail-status {
+    flex-direction: column;
+    gap: $space-xs;
+  }
+
+  .rail-status span:not(.status-dot) {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
   }
 }

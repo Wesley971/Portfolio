@@ -1,17 +1,23 @@
 @use "./styles/variables" as *;
 
 body {
+  background-color: $color-void;
   background-image: url("#{$base-path}images/simple.jpg");
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
   font-family: $font-body;
   font-size: $font-size-body;
-  // This is a placeholder image
+  color: $color-lilac;
 }
 html, body {
   height: 100%;
   margin: 0;
+}
+
+*:focus-visible {
+  outline: 2px solid $color-ember;
+  outline-offset: 3px;
 }
 
 /* Echelle typographique appliquee uniformement a tous les titres */
@@ -19,18 +25,59 @@ h1, h2, h3 {
   font-family: $font-heading;
   font-weight: 600;
   margin: 0;
+  letter-spacing: -0.01em;
 }
 
 h1 {
   font-size: $font-size-h1;
+  line-height: 0.98;
 }
 
 h2 {
   font-size: $font-size-h2;
+  line-height: 1.05;
 }
 
 h3 {
   font-size: $font-size-h3;
+}
+
+/* Vocabulaire "code" du site : libelles mono, majuscules, traques */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-xs;
+  font-family: $font-mono;
+  font-size: $font-size-mono;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba($color-lilac, 0.6);
+}
+
+/* Bouton "ghost" mono - remplace les boutons pleins arrondis génériques */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font-family: $font-mono;
+  font-size: $font-size-small;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $color-lilac;
+  text-decoration: none;
+  background: transparent;
+  border: 1px solid rgba($color-lilac, 0.4);
+  border-radius: 2px;
+  padding: 0.8em 1.5em;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background-color: $color-violet;
+  border-color: $color-violet;
+  color: $color-night;
 }
 
 /* Le wrapper doit prendre toute la hauteur de la page */
@@ -40,10 +87,55 @@ h3 {
   min-height: 100vh;
 }
 
-/* Le contenu principal doit prendre tout l'espace restant. padding-top degage
-   le header fixe pour toutes les pages, a la place des marges/offsets
-   individuels que chaque page devait deviner. */
+/* A partir de tablet-up, la rail passe en colonne fixe a gauche : le
+   contenu se decale d'autant. En dessous, la rail est une barre statique
+   en haut de page, donc aucun offset n'est necessaire. */
+@include tablet-up {
+  .content-wrapper {
+    margin-left: $rail-width;
+  }
+}
+
+/* Le contenu principal doit prendre tout l'espace restant */
 .main-content {
   flex: 1;
-  padding-top: $space-xl;
+}
+
+/* Volet de transition entre les routes - le seul moment de mouvement
+   orchestre du site, plutot que des micro-animations eparpillees. */
+.route-shutter {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: $gradient-primary;
+  pointer-events: none;
+  transform: scaleX(0);
+}
+
+.route-shutter--closing {
+  transform-origin: left;
+  animation: shutter-close 0.38s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.route-shutter--opening {
+  transform-origin: right;
+  animation: shutter-open 0.42s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+@keyframes shutter-close {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes shutter-open {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+@include reduced-motion {
+  .route-shutter--closing,
+  .route-shutter--opening {
+    animation: none;
+    transform: scaleX(0);
+  }
 }

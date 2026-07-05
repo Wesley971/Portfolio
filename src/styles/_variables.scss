@@ -1,12 +1,25 @@
 // Design tokens - source unique pour couleurs, espacements, breakpoints, typographie
+//
+// Direction : "atelier nocturne" - un carnet de developpeur qui code la nuit,
+// entre rigueur d'ingenieur (grille, mono, hairlines) et sensibilite d'artiste
+// (Fraunces, asymetrie). Le ciel etoile du fond n'est plus un hasard : c'est
+// le decor. $color-ember est la seule couleur chaude du systeme, une etoile
+// unique dans un ciel froid - a utiliser avec parcimonie (statut, curseur,
+// point actif), jamais en masse.
 
 // Couleurs
-$color-night: #0d0b2c;
-$color-violet: #b551c7;
-$color-indigo: #3b3297;
-$color-lilac: #d2b0e9;
+$color-void: #06050f; // fond le plus profond (rail, plateaux sombres)
+$color-night: #0d0b2c; // surface de base
+$color-indigo: #3b3297; // structure : bordures, panneaux, hairlines actives
+$color-violet: #b551c7; // accent rare : liens, etats actifs, hover
+$color-lilac: #d2b0e9; // texte principal sur fond sombre, titres
+$color-paper: #f5f1fb; // teinte claire pour les rares plateaux "papier"
+$color-ember: #f2a65a; // unique accent chaud : statut, curseur, point actif
 $color-white: #ffffff;
-$color-button: #6533bd;
+
+// Alias transitoires - encore references par ProjectCard/ProjectDetails
+// avant leur passage au bouton .btn ghost ; retires une fois ce chantier fini.
+$color-button: $color-violet;
 $color-button-hover: #cd7dd1;
 
 $gradient-primary: linear-gradient(135deg, $color-night, $color-violet, $color-indigo);
@@ -17,8 +30,8 @@ $gradient-primary-soft: linear-gradient(
   rgba($color-indigo, 0.5)
 );
 
-// Ombre unique et cohérente (remplace les box-shadow dupliquées)
-$shadow-soft: 0 2px 16px rgba($color-night, 0.18);
+// Ombre unique et cohérente
+$shadow-soft: 0 2px 16px rgba($color-void, 0.35);
 
 // Échelle d'espacements
 $space-xs: 0.5rem;
@@ -26,6 +39,9 @@ $space-sm: 1rem;
 $space-md: 2rem;
 $space-lg: 4rem;
 $space-xl: 6rem;
+
+// Mise en page
+$rail-width: 6.5rem;
 
 // Base path (GitHub Pages project site)
 $base-path: "/Portfolio/";
@@ -47,6 +63,12 @@ $breakpoint-desktop: 1200px;
   }
 }
 
+@mixin tablet-up {
+  @media (min-width: $breakpoint-tablet) {
+    @content;
+  }
+}
+
 @mixin desktop {
   @media (max-width: $breakpoint-desktop) {
     @content;
@@ -59,12 +81,21 @@ $breakpoint-desktop: 1200px;
   }
 }
 
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
 // Typographie
+// Fraunces (display, art) / JetBrains Mono (utilitaire, code) / Inter (corps, lecture)
 $font-heading: "Fraunces", serif;
+$font-mono: "JetBrains Mono", monospace;
 $font-body: "Inter", sans-serif;
 
-$font-size-h1: clamp(2rem, 1.4rem + 2.5vw, 3rem);
-$font-size-h2: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+$font-size-h1: clamp(2.75rem, 2rem + 3.5vw, 5.5rem);
+$font-size-h2: clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem);
 $font-size-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
 $font-size-body: 1.125rem;
 $font-size-small: 0.875rem;
+$font-size-mono: 0.75rem;
