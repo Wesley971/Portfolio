@@ -1,9 +1,39 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const EMAIL = "Abdoulwes@gmail.com";
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+
+  // Same grammar, dialed down: this is the exit section, so a single subtle
+  // layer on the title rather than a multi-layer depth stack.
+  useEffect(() => {
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (reducedMotion) return;
+
+    const ctx = gsap.context(() => {
+      gsap.to(titleRef.current, {
+        y: -35,
+        ease: "none",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+    }, sectionRef.current ?? undefined);
+
+    return () => ctx.revert();
+  }, []);
 
   const handleEmail = async (e: React.MouseEvent) => {
     e.preventDefault();
@@ -17,9 +47,9 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact">
+    <section id="contact" ref={sectionRef}>
       <div className="wrap">
-        <h2 className="ctitle rv">Discutons.</h2>
+        <h2 className="ctitle" ref={titleRef}>Discutons.</h2>
         <div className="cdiv rv d1" />
         <a
           href={`mailto:${EMAIL}`}

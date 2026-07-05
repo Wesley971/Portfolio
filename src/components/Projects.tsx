@@ -1,5 +1,9 @@
 import { useEffect, useRef, useState, type SyntheticEvent } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import ProjectModal from "./ProjectModal";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export interface ProjectDescription {
   tagline: string;
@@ -108,6 +112,9 @@ export const projects: Project[] = [
 const MODAL_CLOSE_MS = 550;
 
 export default function Projects() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const headerRef = useRef<HTMLDivElement>(null);
+  const bgNumRef = useRef<HTMLSpanElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<{ project: Project; rect: DOMRect } | null>(null);
   const [closing, setClosing] = useState(false);
@@ -170,10 +177,68 @@ export default function Projects() {
     return () => cleanup.forEach((fn) => fn());
   }, []);
 
+  // Multi-layer scroll parallax: background numeral slowest, header slower than
+  // the grid, cards staggered in as they cross the viewport threshold.
+  useEffect(() => {
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (reducedMotion) return;
+
+    const ctx = gsap.context(() => {
+      const parallaxRange = {
+        trigger: sectionRef.current,
+        start: "top bottom",
+        end: "bottom top",
+        scrub: true,
+      };
+
+      gsap.to(bgNumRef.current, {
+        y: -50,
+        ease: "none",
+        scrollTrigger: parallaxRange,
+      });
+      gsap.to(headerRef.current, {
+        y: -80,
+        ease: "none",
+        scrollTrigger: parallaxRange,
+      });
+      gsap.to(gridRef.current, {
+        y: -160,
+        ease: "none",
+        scrollTrigger: parallaxRange,
+      });
+
+      const cardWraps = gsap.utils.toArray<HTMLElement>(
+        ".pcard-wrap",
+        gridRef.current,
+      );
+      gsap.timeline({
+        scrollTrigger: {
+          trigger: gridRef.current,
+          start: "top 95%",
+          end: "top 75%",
+          scrub: true,
+        },
+      }).from(cardWraps, {
+        opacity: 0,
+        y: 70,
+        stagger: 0.1,
+        ease: "none",
+      });
+    }, sectionRef.current ?? undefined);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section id="projects">
+    <section id="projects" ref={sectionRef}>
+      <div className="proj-bg-num-wrap" aria-hidden="true">
+        <span className="proj-bg-num" ref={bgNumRef}>03</span>
+      </div>
+
       <div className="wrap">
-        <div className="proj-hd rv">
+        <div className="proj-hd" ref={headerRef}>
           <div className="proj-hd-left">
             <p className="lbl">Projets sélectionnés</p>
             <h2>Ce que j'ai construit</h2>
@@ -184,56 +249,55 @@ export default function Projects() {
         </div>
 
         <div className="pgrid" ref={gridRef}>
-          {projects.map((p, i) => (
-            <article
+          {projects.map((p) => (
+            <div
               key={p.id}
-              className={[
-                "pcard",
-                p.big ? "big" : "",
-                "rv",
-                i > 0 ? `d${i}` : "",
-              ]
+              className={["pcard-wrap", p.big ? "big" : ""]
                 .filter(Boolean)
                 .join(" ")}
-              role="button"
-              tabIndex={0}
-              aria-haspopup="dialog"
-              onClick={(e) => openProject(p, e)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  openProject(p, e);
-                }
-              }}
             >
-              <div className="pmock">
-                {p.image ? (
-                  <img
-                    className="pmock-img"
-                    src={`${import.meta.env.BASE_URL}${p.image}`}
-                    alt={p.name}
-                  />
-                ) : (
-                  <span className="pmock-lbl">{p.mockupLabel}</span>
-                )}
-              </div>
-              <div className="pinfo">
-                <div>
-                  <div className="pname">{p.name}</div>
-                  <div className="ptags">
-                    {p.tags.map((tag, ti) => (
-                      <span key={tag}>
-                        <span className="ptag">{tag}</span>
-                        {ti < p.tags.length - 1 && (
-                          <span className="ptag sep">&middot;</span>
-                        )}
-                      </span>
-                    ))}
-                  </div>
+              <article
+                className="pcard"
+                role="button"
+                tabIndex={0}
+                aria-haspopup="dialog"
+                onClick={(e) => openProject(p, e)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    openProject(p, e);
+                  }
+                }}
+              >
+                <div className="pmock">
+                  {p.image ? (
+                    <img
+                      className="pmock-img"
+                      src={`${import.meta.env.BASE_URL}${p.image}`}
+                      alt={p.name}
+                    />
+                  ) : (
+                    <span className="pmock-lbl">{p.mockupLabel}</span>
+                  )}
                 </div>
-                <span className="parrow">→</span>
-              </div>
-            </article>
+                <div className="pinfo">
+                  <div>
+                    <div className="pname">{p.name}</div>
+                    <div className="ptags">
+                      {p.tags.map((tag, ti) => (
+                        <span key={tag}>
+                          <span className="ptag">{tag}</span>
+                          {ti < p.tags.length - 1 && (
+                            <span className="ptag sep">&middot;</span>
+                          )}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                  <span className="parrow">→</span>
+                </div>
+              </article>
+            </div>
           ))}
         </div>
       </div>

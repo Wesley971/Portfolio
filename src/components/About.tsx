@@ -1,3 +1,9 @@
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+
 const chips = [
   { ico: "🎮", lbl: "Gaming" },
   { ico: "⛩️", lbl: "Japon" },
@@ -28,12 +34,66 @@ const timeline = [
 ];
 
 export default function About() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const photoRef = useRef<HTMLDivElement>(null);
+  const textRef = useRef<HTMLDivElement>(null);
+  const timelineRef = useRef<HTMLDivElement>(null);
+
+  // Same grammar as Projects: two translateY layers scrub-linked to the section's
+  // scroll range (photo slower, text faster), plus a scrubbed stagger for "Parcours".
+  useEffect(() => {
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (reducedMotion) return;
+
+    const ctx = gsap.context(() => {
+      const parallaxRange = {
+        trigger: sectionRef.current,
+        start: "top bottom",
+        end: "bottom top",
+        scrub: true,
+      };
+
+      gsap.to(photoRef.current, {
+        y: -80,
+        ease: "none",
+        scrollTrigger: parallaxRange,
+      });
+      gsap.to(textRef.current, {
+        y: -160,
+        ease: "none",
+        scrollTrigger: parallaxRange,
+      });
+
+      const rows = gsap.utils.toArray<HTMLElement>(
+        ".tl-row",
+        timelineRef.current,
+      );
+      gsap.timeline({
+        scrollTrigger: {
+          trigger: timelineRef.current,
+          start: "top 95%",
+          end: "top 75%",
+          scrub: true,
+        },
+      }).from(rows, {
+        opacity: 0,
+        y: 70,
+        stagger: 0.1,
+        ease: "none",
+      });
+    }, sectionRef.current ?? undefined);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section id="about">
+    <section id="about" ref={sectionRef}>
       <div className="wrap">
         <p className="lbl rv">Profil</p>
         <div className="about-grid rv d1">
-          <div className="photo">
+          <div className="photo" ref={photoRef}>
             <picture>
               <source srcSet={`${import.meta.env.BASE_URL}photo.webp`} type="image/webp" />
               <img
@@ -44,7 +104,7 @@ export default function About() {
             </picture>
           </div>
 
-          <div>
+          <div className="about-text" ref={textRef}>
             <h2 className="about-ttl">
               De contrôleur
               <br />à développeur.
@@ -76,7 +136,7 @@ export default function About() {
             </div>
 
             <p className="lbl tl-lbl">Parcours</p>
-            <div>
+            <div ref={timelineRef}>
               {timeline.map((t) => (
                 <div key={t.yr} className="tl-row">
                   <span className="tl-yr">{t.yr}</span>
