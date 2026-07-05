@@ -7,14 +7,16 @@
     align-items: center;
     height: 100vh;
     flex-direction: column;
+    gap: $space-md;
 }
 
 .loader {
-    width: 25em; /* Increased size */
-    height: 25em; /* Increased size */
+    width: 10em;
+    height: 10em;
+    border-radius: 50%;
     background: $gradient-primary-soft;
-    animation: spin 3s infinite;
-    position: relative; /* Add relative positioning for the before element */
+    animation: pulse 1.8s ease-in-out infinite;
+    position: relative;
 }
 
 .loader::before {
@@ -22,30 +24,24 @@
     z-index: -1;
     position: absolute;
     inset: 0;
+    border-radius: 50%;
     background: $gradient-primary-soft;
-    transform: translate3d(0, 0, 0) scale(0.95);
+    transform: scale(0.95);
     filter: blur(20px);
 }
 
-@keyframes spin {
-    0% {
-        transform: rotate(-45deg);
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(0.85);
+        opacity: 0.6;
     }
-
     50% {
-        transform: rotate(-360deg);
-        border-radius: 50%;
-    }
-
-    100% {
-        transform: rotate(-45deg);
+        transform: scale(1);
+        opacity: 1;
     }
 }
 
 .welcome-message {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
     color: $color-white;
     font-family: $font-heading;
     font-size: $font-size-h1;
@@ -56,21 +52,21 @@
 /* Media queries for responsiveness */
 @include desktop {
     .loader {
-        width: 20em;
-        height: 20em;
+        width: 8em;
+        height: 8em;
     }
 }
 
 @include tablet {
     .loader {
-        width: 15em;
-        height: 15em;
+        width: 6em;
+        height: 6em;
     }
 }
 
 @include mobile {
     .loader {
-        width: 10em;
-        height: 10em;
+        width: 4em;
+        height: 4em;
     }
 }

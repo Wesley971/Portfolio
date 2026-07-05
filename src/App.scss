@@ -40,7 +40,10 @@ h3 {
   min-height: 100vh;
 }
 
-/* Le contenu principal doit prendre tout l'espace restant */
+/* Le contenu principal doit prendre tout l'espace restant. padding-top degage
+   le header fixe pour toutes les pages, a la place des marges/offsets
+   individuels que chaque page devait deviner. */
 .main-content {
   flex: 1;
+  padding-top: $space-xl;
 }

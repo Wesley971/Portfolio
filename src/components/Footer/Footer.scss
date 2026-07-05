@@ -8,12 +8,6 @@ footer {
     padding: 0 0 $space-sm 0;
     width: 100%;
     box-sizing: border-box;
-    transition: opacity 0.3s ease; /* Transition pour l'opacité */
-    opacity: 0.3; /* Opacité initiale pour rendre le footer transparent */
-}
-
-footer:hover {
-    opacity: 0.7; /* Opacité à 100% lorsque le footer est survolé */
 }
 
 footer a {

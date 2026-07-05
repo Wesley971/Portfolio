@@ -5,7 +5,7 @@
     border-radius: 15px; /* Coins arrondis */
     box-shadow: $shadow-soft; /* Ombre légère pour un effet de profondeur */
     padding: $space-md; /* Espacement intérieur */
-    margin: $space-xl auto; /* Espacement extérieur centré */
+    margin: 0 auto; /* Centrage horizontal, le degagement du header est gere par .main-content */
     max-width: 85vh; /* Largeur maximale pour garder les détails uniformes */
     width: calc(100% - 40px); /* Largeur par défaut avec marge de 20px de chaque côté */
     text-align: center; /* Centrer le texte */
@@ -78,7 +78,6 @@
 /* Pour les écrans desktop/tablettes */
 @include desktop {
     .project-details {
-        margin: $space-xl auto;
         padding: $space-sm;
     }
 }
@@ -86,7 +85,6 @@
 /* Pour les petits écrans */
 @include tablet {
     .project-details {
-        margin: $space-lg auto;
         padding: $space-sm;
     }
     .project-details img {
@@ -100,7 +98,6 @@
 /* Pour les très petits écrans */
 @include mobile {
     .project-details {
-        margin: $space-md auto;
         padding: $space-xs;
     }
     .project-details img {

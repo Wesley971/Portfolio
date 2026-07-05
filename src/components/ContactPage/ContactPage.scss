@@ -12,8 +12,6 @@
   align-items: center;
   flex-direction: column;
   padding: $space-lg $space-md; /* Espacement interne pour donner de l'air au contenu */
-  position: relative;
-  top: 14vh; /* Décalage vers le bas pour centrer le contenu */
 }
 
 .contact-section {
@@ -21,8 +19,6 @@
   max-width: 1200px; /* Augmentation de la largeur maximale */
   width: 100%;
   margin: 0 auto;
-  position: relative;
-  bottom: $space-lg; /* Décalage vers le haut pour centrer le contenu */
 }
 
 .contact-section h2 {
@@ -58,7 +54,7 @@
   background-color: rgba($color-indigo, 0.5); /* Augmentation de l'opacité pour rendre le formulaire plus visible */
   padding: $space-md; /* Augmentation de l'espacement interne */
   border-radius: 10px;
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* Augmentation de l'ombre pour un effet de profondeur */
+  box-shadow: $shadow-soft; /* Ombre pour un effet de profondeur */
   border: 2px solid $color-lilac; /* Ajout d'une bordure pour améliorer la visibilité */
   width: 100%; /* Le formulaire prend toute la largeur disponible */
   max-width: 600px; /* Limite la largeur maximale du formulaire */
@@ -114,18 +110,13 @@ button:hover {
   max-width: 300px; /* Ajustez la taille de l'image selon vos besoins */
   height: auto;
   border-radius: 10px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: $shadow-soft;
 }
 
 /* Media Queries */
 
 /* Pour les petits écrans (mobiles) */
 @include tablet {
-  .contact-page {
-    position: relative;
-    top: 0;
-  }
-
   .contact-form {
     padding: $space-sm;
     max-width: 80%;

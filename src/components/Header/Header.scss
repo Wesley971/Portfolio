@@ -11,12 +11,11 @@
   position: fixed;
   top: 0;
   z-index: 1000; /* Assurez-vous que le header reste au-dessus des autres éléments */
-  transition: background 0.3s ease, opacity 0.3s ease; /* Transition pour le changement d'opacité */
-  opacity: 0.3; /* Opacité initiale pour donner un effet transparent */
+  transition: box-shadow 0.3s ease; /* Transition pour l'effet au survol */
 }
 
 .header:hover {
-  opacity: 0.6; /* Opacité à 100% lorsque le header est survolé */
+  box-shadow: $shadow-soft; /* Légère élévation au survol, header toujours visible par défaut */
 }
 
 .header .logo p {
@@ -80,7 +79,6 @@
   .header {
     flex-direction: column;
     padding: $space-sm 0;
-    opacity: 0.7;
     position: relative;
   }
 
@@ -101,7 +99,6 @@
 
   .header nav ul li a {
     font-size: 1rem;
-    opacity: 1;
     color: $color-white;
   }
 }
@@ -118,7 +115,6 @@
 
   .header nav ul li a {
     padding: $space-xs;
-    opacity: 1;
     color: $color-white;
   }
 

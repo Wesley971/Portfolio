@@ -8,7 +8,6 @@
   align-items: center;
   padding: $space-lg;
   min-height: 94vh;
-  top: $space-xl;
 }
 
 .background-image {
@@ -26,12 +25,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: $space-lg;
   z-index: 2;
   background: $gradient-primary-soft;
   padding: $space-sm;
   border-radius: 10px;
   height: 45vh;
-  bottom: $space-md;
 }
 
 .welcome-section {
@@ -39,8 +38,6 @@
   color: $color-lilac;
   flex: 1;
   width: 15vh;
-  position: relative;
-  left: $space-lg;
 }
 
 .welcome-section h1 {
@@ -154,7 +151,6 @@
   .welcome-content {
     flex-direction: column;
     text-align: center;
-    bottom: 15vh;
   }
 
   .welcome-section, .welcome-image {
@@ -164,10 +160,6 @@
 
   .welcome-image img {
     width: 50%;
-  }
-
-  .welcome-section {
-    left: 0;
   }
 
   .about-content {
@@ -191,7 +183,6 @@
 @include mobile {
   .welcome-container {
     padding: $space-md;
-    top: $space-lg;
   }
 
   .about-section {

@@ -43,7 +43,7 @@ const HomePage = () => {
               <h1
                 className={`welcome-text ${loading ? "fade-out" : "fade-in"}`}
               >
-                {welcomeText} <span className="wave">👋</span>
+                {welcomeText} <span className="wave" aria-hidden="true">👋</span>
               </h1>
               <p>Discover my projects and skills.</p>
             </section>
