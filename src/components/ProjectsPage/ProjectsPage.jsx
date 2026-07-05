@@ -22,15 +22,22 @@ const ProjectsPage = () => {
         <div className="projects-page">
             <main>
                 <section className="projects-section">
-                    <h2>Mes Projets</h2>    
-                    <div className="projects-grid">
-                        {projects.map(project => (
-                            <ProjectCard 
+                    <div className="projects-heading">
+                        <span className="eyebrow">Index</span>
+                        <h2>Mes projets</h2>
+                        <p className="projects-count">{projects.length} projets, du plus récent au plus ancien</p>
+                    </div>
+                    <div className="projects-list">
+                        {projects.map((project, index) => (
+                            <ProjectCard
                                 key={project.id}
+                                index={index}
+                                total={projects.length}
                                 title={project.title}
                                 description={project.description}
                                 imageUrl={project.imageUrl}
                                 link={project.link}
+                                skills={project.skills}
                                 onClick={() => handleCardClick(project.id)}
                             />
                         ))}
