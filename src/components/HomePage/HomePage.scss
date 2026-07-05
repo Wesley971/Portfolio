@@ -1,17 +1,19 @@
+@use "../../styles/variables" as *;
+
 /* Styles pour le conteneur de bienvenue */
 .welcome-container {
   position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 50px;
+  padding: $space-lg;
   min-height: 94vh;
-  top: 150px;
+  top: $space-xl;
 }
 
 .background-image {
   position: absolute;
-  top: 15px;
+  top: $space-sm;
   left: 0;
   width: 100%;
   height: 100%;
@@ -25,23 +27,23 @@
   align-items: center;
   justify-content: center;
   z-index: 2;
-  background: linear-gradient(135deg, rgba(13, 11, 44, 0.5), rgba(181, 81, 199, 0.5), rgba(59, 50, 151, 0.5));
-  padding: 20px;
+  background: $gradient-primary-soft;
+  padding: $space-sm;
   border-radius: 10px;
   height: 45vh;
-  bottom: 35px;
+  bottom: $space-md;
 }
 
 .welcome-section {
   text-align: left;
-  color: #D2B0E9;
+  color: $color-lilac;
   font-family: 'Sue Ellen Francisco', cursive;
   font-weight: 400;
   font-style: normal;
   flex: 1;
   width: 15vh;
   position: relative;
-  left: 50px;
+  left: $space-lg;
 }
 
 .welcome-section h1 {
@@ -57,8 +59,8 @@
 
 .welcome-section p {
   font-size: 3rem;
-  color: white;
-  margin-bottom: 40px;
+  color: $color-white;
+  margin-bottom: $space-md;
 }
 
 .welcome-image {
@@ -93,27 +95,27 @@
 /* Styles pour la section de présentation */
 .about-section {
   background-color: #070717;
-  padding: 20px 0 200px 0;
+  padding: $space-sm 0 $space-xl 0;
   border-radius: 10px;
-  margin-top: 40px;
+  margin-top: $space-md;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   font-family: 'LXGW WenKai TC', cursive;
   font-weight: 700;
   font-style: normal;
-  color: #3B3297;
+  color: $color-indigo;
   text-align: center;
   display: flex;
   justify-content: center;
   flex-direction: column;
   align-items: center;
-  background-image: url('/Portfolio/images/Violet.jpg'); /* Remplacez par l'URL de votre image de fond */
+  background-image: url("#{$base-path}images/Violet.jpg"); /* Remplacez par l'URL de votre image de fond */
   background-size: cover;
 }
 
 .about-section h2 {
   font-size: 3rem;
-  margin-bottom: 20px;
-  color: white; /* Utilisation de la même couleur pour la cohérence */
+  margin-bottom: $space-sm;
+  color: $color-white; /* Utilisation de la même couleur pour la cohérence */
 }
 
 .about-content {
@@ -131,8 +133,8 @@
 .about-text p {
   font-size: 2rem;
   line-height: 1.6;
-  margin-bottom: 20px;
-  color: white;
+  margin-bottom: $space-sm;
+  color: $color-white;
 }
 
 .about-text p:last-child {
@@ -141,7 +143,7 @@
 
 .about-image {
   width: 30%;
-  margin-left: 20px;
+  margin-left: $space-sm;
 }
 
 .about-image img {
@@ -151,18 +153,16 @@
 }
 
 /* Média queries pour la réactivité */
-@media (min-width: 2256px) {
+@include desktop-up {
   .welcome-image img {
     max-width: 50%;
   }
 }
-@media (max-width: 1440px) {
-  
+@include desktop {
   .about-text p {
     font-size: 1.5rem;
   }
-}
-@media (max-width: 1024px) {
+
   .welcome-section h1 {
     font-size: 4rem;
   }
@@ -174,13 +174,9 @@
   .about-section h2 {
     font-size: 2.5rem;
   }
-
-  .about-text p {
-    font-size: 1.2rem;
-  }
 }
 
-@media (max-width: 768px) {
+@include tablet {
   .welcome-content {
     flex-direction: column;
     text-align: center;
@@ -189,7 +185,7 @@
 
   .welcome-section, .welcome-image {
     min-width: 100%;
-    padding: 0 20px;
+    padding: 0 $space-md;
   }
 
   .welcome-image img {
@@ -222,7 +218,7 @@
     margin-left: 0;
   }
   .about-image {
-     margin-top: 20px;
+     margin-top: $space-sm;
   }
 
   .about-text {
@@ -234,11 +230,10 @@
   }
 }
 
-@media (max-width: 480px) {
+@include mobile {
   .welcome-container {
-    padding: 20px;
-    top: 100px;
-    
+    padding: $space-md;
+    top: $space-lg;
   }
 
   .welcome-section h1 {
@@ -248,10 +243,9 @@
   .welcome-section p {
     font-size: 1rem;
   }
-  
 
   .about-section {
-    padding: 10px 0 100px 0;
+    padding: $space-sm 0 $space-lg 0;
   }
 
   .about-section h2 {

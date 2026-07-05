@@ -1,6 +1,7 @@
 import { useParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
+import { BASE_PATH } from '../../config';
 
 // Hook personnalisé pour la récupération des données du projet
 const useFetchProject = (id) => {
@@ -16,7 +17,7 @@ const useFetchProject = (id) => {
         const fetchProject = async () => {
             try {
                 // Récupération des données à partir du fichier JSON
-                const response = await fetch('/Portfolio/projects.json');
+                const response = await fetch(`${BASE_PATH}projects.json`);
                 if (!response.ok) {
                     throw new Error('Network response was not ok');
                 }

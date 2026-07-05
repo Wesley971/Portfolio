@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import { BASE_PATH } from './config';
 import HomePage from '../src/components/HomePage/HomePage';
 import ProjectsPage from './components/ProjectsPage/ProjectsPage';
 import ProjectDetails from './components/ProjectDetails/ProjectDetails';
@@ -20,7 +21,7 @@ const App = () => {
     }, []);
 
     return (
-        <Router basename="/Portfolio/">
+        <Router basename={BASE_PATH}>
             <div className="content-wrapper">
                 {!loading && <Header />}
                 <main className="main-content">

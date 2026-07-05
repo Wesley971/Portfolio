@@ -1,12 +1,14 @@
+@use "../../styles/variables" as *;
+
 footer {
-    background: linear-gradient(135deg, #9c5ca0, #B551C7, #3B3297);
-    color: rgb(252, 221, 255);
+    background: $gradient-primary;
+    color: $color-lilac;
     font-family: "Sue Ellen Francisco", cursive;
     font-weight: 400;
-    font-style: normal;    
+    font-style: normal;
     text-align: center;
     font-size: 1.5rem;
-    padding: 0 0 15px 0;
+    padding: 0 0 $space-sm 0;
     width: 100%;
     box-sizing: border-box;
     transition: opacity 0.3s ease; /* Transition pour l'opacité */
@@ -18,10 +20,10 @@ footer:hover {
 }
 
 footer a {
-    color: #3B3297;
+    color: $color-indigo;
     text-decoration: none;
     font-weight: bold;
-    padding: 0.5rem 1rem;
+    padding: $space-xs $space-sm;
     border-radius: 5px;
     transition: background-color 0.3s ease;
 }

@@ -1,5 +1,7 @@
+@use "../../styles/variables" as *;
+
 .projects-section {
-  padding: 200px 0;
+  padding: $space-xl 0;
   text-align: center;
   display: flex;
   justify-content: center;
@@ -12,18 +14,18 @@
   font-weight: 400;
   font-style: normal;
   font-size: 5rem;
-  color: #D2B0E9;
+  color: $color-lilac;
 }
 
 .projects-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 90px; /* Espacement entre les cartes */
+  gap: $space-xl; /* Espacement entre les cartes */
   justify-content: center; /* Centrer les cartes horizontalement */
   width: 90%; /* Largeur de la grille */
 }
 
-@media screen and (max-width: 768px) {
+@include tablet {
   .projects-section {
     padding: 0;
   }

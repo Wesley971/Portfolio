@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import ProjectCard from "../ProjectCard/ProjectCard";
+import { BASE_PATH } from "../../config";
 
 const ProjectsPage = () => {
     const [projects, setProjects] = useState([]);
     const navigate = useNavigate();
 
     useEffect(() => {
-        fetch('/Portfolio/projects.json')
+        fetch(`${BASE_PATH}projects.json`)
             .then(response => response.json())
             .then(data => setProjects(data))
             .catch(error => console.error('Error fetching projects:', error));
