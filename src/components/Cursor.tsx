@@ -26,7 +26,7 @@ export default function Cursor() {
     // Event delegation — works with any dynamically rendered element
     const onOver = (e: MouseEvent) => {
       const t = e.target as Element
-      if (t.closest('a, .pcard, .chip, .cbtn, .sitem, .nav-logo')) {
+      if (t.closest('a, .pcard, .chip, .cbtn, .sitem, .nav-logo, .modal-close')) {
         cur.classList.add('big')
       } else {
         cur.classList.remove('big')
