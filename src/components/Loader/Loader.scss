@@ -47,12 +47,10 @@
     top: 50%;
     transform: translateY(-50%);
     color: $color-white;
-    font-size: 4rem;
-    font-weight: bold;
+    font-family: $font-heading;
+    font-size: $font-size-h1;
+    font-weight: 600;
     z-index: 10;
-    font-family: "Delius", cursive;
-    font-weight: 400;
-    font-style: normal;
 }
 
 /* Media queries for responsiveness */
@@ -61,10 +59,6 @@
         width: 20em;
         height: 20em;
     }
-
-    .welcome-message {
-        font-size: 3rem;
-    }
 }
 
 @include tablet {
@@ -72,19 +66,11 @@
         width: 15em;
         height: 15em;
     }
-
-    .welcome-message {
-        font-size: 2.5rem;
-    }
 }
 
 @include mobile {
     .loader {
         width: 10em;
         height: 10em;
-    }
-
-    .welcome-message {
-        font-size: 2rem;
     }
 }

@@ -7,9 +7,6 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-family: "Vibur", cursive;
-  font-weight: 400;
-  font-style: normal;
   width: 100%;
   position: fixed;
   top: 0;
@@ -22,9 +19,11 @@
   opacity: 0.6; /* Opacité à 100% lorsque le header est survolé */
 }
 
-.header .logo {
-  font-size: 1.5rem;
-  font-weight: bold;
+.header .logo p {
+  font-family: $font-heading;
+  font-size: $font-size-h3;
+  font-weight: 600;
+  margin: 0;
 }
 
 .header nav ul {
@@ -46,7 +45,6 @@
   font-weight: bold;
   padding: $space-xs $space-sm;
   transition: color 0.3s ease;
-  font-family: "Vibur", cursive;
   position: relative;
 }
 
@@ -72,10 +70,6 @@
     padding: $space-sm 0;
   }
 
-  .header .logo {
-    font-size: 1.2rem;
-  }
-
   .header nav ul {
     gap: $space-xs;
     font-size: 1.1rem;
@@ -90,8 +84,7 @@
     position: relative;
   }
 
-  .header .logo {
-    font-size: 1.2rem;
+  .header .logo p {
     margin-bottom: $space-sm;
     color: $color-white;
   }
@@ -117,10 +110,6 @@
   .header {
     padding: $space-xs 0;
     position: relative;
-  }
-
-  .header .logo {
-    font-size: 1rem;
   }
 
   .header nav ul {

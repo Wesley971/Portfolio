@@ -7,9 +7,6 @@
   background-size: contain;
   background-repeat: no-repeat;
   color: $color-lilac;
-  font-family: "Sue Ellen Francisco", cursive;
-  font-weight: 400;
-  font-style: normal;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -29,13 +26,12 @@
 }
 
 .contact-section h2 {
-  font-size: 3rem;
   margin-bottom: $space-sm;
   color: $color-white;
 }
 
 .contact-section p {
-  font-size: 2rem;
+  font-size: $font-size-h3;
   margin-bottom: $space-sm;
   color: $color-white;
 }
@@ -79,7 +75,6 @@
   margin-top: 0;
   margin-bottom: $space-xs;
   color: $color-white;
-  font-size: 2rem;
 }
 
 .form-group input,
@@ -130,13 +125,6 @@ button:hover {
     position: relative;
     top: 0;
   }
-  .contact-section h2 {
-    font-size: 2rem;
-  }
-
-  .contact-section p {
-    font-size: 1.5rem;
-  }
 
   .contact-form {
     padding: $space-sm;
@@ -150,14 +138,6 @@ button:hover {
 
 /* Pour les écrans moyens (tablettes) */
 @include desktop {
-  .contact-section h2 {
-    font-size: 2.5rem;
-  }
-
-  .contact-section p {
-    font-size: 1.75rem;
-  }
-
   .contact-form {
     padding: $space-md;
     max-width: 100%;
@@ -170,14 +150,6 @@ button:hover {
 
 /* Pour les grands écrans (desktops) */
 @include desktop-up {
-  .contact-section h2 {
-    font-size: 3rem;
-  }
-
-  .contact-section p {
-    font-size: 2rem;
-  }
-
   .contact-form {
     padding: $space-md;
     max-width: 600px;

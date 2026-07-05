@@ -3,7 +3,7 @@
 .project-details {
     background: $gradient-primary-soft;
     border-radius: 15px; /* Coins arrondis */
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Ombre légère pour un effet de profondeur */
+    box-shadow: $shadow-soft; /* Ombre légère pour un effet de profondeur */
     padding: $space-md; /* Espacement intérieur */
     margin: $space-xl auto; /* Espacement extérieur centré */
     max-width: 85vh; /* Largeur maximale pour garder les détails uniformes */
@@ -15,10 +15,6 @@
 }
 
 .project-details h2 {
-    font-family: "The Girl Next Door", cursive;
-    font-weight: 400;
-    font-style: normal;
-    font-size: 2rem; /* Taille de police pour le titre */
     margin: $space-sm 0; /* Espacement au-dessus et en dessous du titre */
 }
 
@@ -31,18 +27,13 @@
 }
 
 .project-details p {
-    font-family: "Courgette", cursive;
-    font-weight: 400;
-    font-style: normal;
-    font-size: 1.5rem; /* Taille de police pour le texte */
     color: #ddd; /* Couleur de texte gris clair */
     margin-bottom: $space-sm; /* Espacement au-dessous du texte */
 }
 
 .project-details .project-description {
-    font-family: "Courgette", cursive;
     font-weight: 700; /* Texte en gras */
-    font-size: 1.8rem; /* Taille de police plus grande */
+    font-size: $font-size-h3; /* Taille de police plus grande */
     background: linear-gradient(100deg, $color-violet, $color-white, $color-indigo); /* Dégradé de couleurs */
     -webkit-background-clip: text; /* Nécessaire pour le dégradé de texte */
     -webkit-text-fill-color: transparent; /* Nécessaire pour le dégradé de texte */
@@ -54,29 +45,24 @@
     font-weight: bold; /* Texte en gras pour les compétences */
     color: $color-white; /* Couleur de texte blanche */
     margin-top: $space-sm; /* Espacement au-dessus des compétences */
-    font-size: 1.5rem; /* Taille de police pour les compétences */
 }
 
 .project-details .skills-description {
     color: $color-white; /* Couleur de texte blanc */
     margin-top: $space-sm; /* Espacement au-dessus de la description des compétences */
-    font-size: 1.8rem; /* Taille de police pour la description des compétences */
-    font-family: "LXGW WenKai TC", cursive;
+    font-size: $font-size-h3; /* Taille de police pour la description des compétences */
     font-weight: 700;
-    font-style: normal;
 }
 
 .project-details a {
     display: inline-block; /* Affichage en ligne pour le lien */
     padding: $space-sm; /* Espacement intérieur pour le lien */
     background-color: $color-button; /* Couleur de fond du lien */
-    font-size: 1.2rem; /* Taille de police pour le lien */
     color: $color-white; /* Couleur de texte du lien */
     border-radius: 10px; /* Coins arrondis pour le lien */
     text-decoration: none; /* Pas de soulignement */
     transition: background-color 0.5s ease-in-out; /* Effet de transition pour le changement de couleur */
     margin: $space-md $space-sm $space-sm $space-sm; /* Espacement autour du lien */
-    font-family: "Courgette", cursive;
 }
 
 .project-details a:hover {
@@ -95,20 +81,6 @@
         margin: $space-xl auto;
         padding: $space-sm;
     }
-    .project-details h2 {
-        font-size: 1.8rem;
-    }
-    .project-details p,
-    .project-details .skills-description {
-        font-size: 1.3rem;
-    }
-    .project-details .project-description {
-        font-size: 1.6rem;
-    }
-    .project-details a {
-        padding: $space-sm;
-        font-size: 1rem;
-    }
 }
 
 /* Pour les petits écrans */
@@ -117,22 +89,11 @@
         margin: $space-lg auto;
         padding: $space-sm;
     }
-    .project-details h2 {
-        font-size: 1.5rem;
-    }
     .project-details img {
         max-width: 50vh;
     }
-    .project-details p,
-    .project-details .skills-description {
-        font-size: 1.2rem;
-    }
-    .project-details .project-description {
-        font-size: 1.4rem;
-    }
     .project-details a {
         padding: $space-xs;
-        font-size: 0.9rem;
     }
 }
 
@@ -142,21 +103,10 @@
         margin: $space-md auto;
         padding: $space-xs;
     }
-    .project-details h2 {
-        font-size: 1.2rem;
-    }
     .project-details img {
         max-width: 40vh;
     }
-    .project-details p,
-    .project-details .skills-description {
-        font-size: 1rem;
-    }
-    .project-details .project-description {
-        font-size: 1.2rem;
-    }
     .project-details a {
         padding: $space-xs;
-        font-size: 0.8rem;
     }
 }

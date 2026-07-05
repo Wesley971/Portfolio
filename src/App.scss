@@ -5,11 +5,32 @@ body {
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
+  font-family: $font-body;
+  font-size: $font-size-body;
   // This is a placeholder image
 }
 html, body {
   height: 100%;
   margin: 0;
+}
+
+/* Echelle typographique appliquee uniformement a tous les titres */
+h1, h2, h3 {
+  font-family: $font-heading;
+  font-weight: 600;
+  margin: 0;
+}
+
+h1 {
+  font-size: $font-size-h1;
+}
+
+h2 {
+  font-size: $font-size-h2;
+}
+
+h3 {
+  font-size: $font-size-h3;
 }
 
 /* Le wrapper doit prendre toute la hauteur de la page */

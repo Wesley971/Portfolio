@@ -37,9 +37,6 @@
 .welcome-section {
   text-align: left;
   color: $color-lilac;
-  font-family: 'Sue Ellen Francisco', cursive;
-  font-weight: 400;
-  font-style: normal;
   flex: 1;
   width: 15vh;
   position: relative;
@@ -47,7 +44,6 @@
 }
 
 .welcome-section h1 {
-  font-size: 5rem;
   display: inline-block;
   position: relative;
   transition: opacity 0.5s ease-in-out;
@@ -58,7 +54,7 @@
 }
 
 .welcome-section p {
-  font-size: 3rem;
+  font-size: $font-size-h3;
   color: $color-white;
   margin-bottom: $space-md;
 }
@@ -98,10 +94,7 @@
   padding: $space-sm 0 $space-xl 0;
   border-radius: 10px;
   margin-top: $space-md;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  font-family: 'LXGW WenKai TC', cursive;
-  font-weight: 700;
-  font-style: normal;
+  box-shadow: $shadow-soft;
   color: $color-indigo;
   text-align: center;
   display: flex;
@@ -113,7 +106,6 @@
 }
 
 .about-section h2 {
-  font-size: 3rem;
   margin-bottom: $space-sm;
   color: $color-white; /* Utilisation de la même couleur pour la cohérence */
 }
@@ -131,7 +123,6 @@
 }
 
 .about-text p {
-  font-size: 2rem;
   line-height: 1.6;
   margin-bottom: $space-sm;
   color: $color-white;
@@ -158,23 +149,6 @@
     max-width: 50%;
   }
 }
-@include desktop {
-  .about-text p {
-    font-size: 1.5rem;
-  }
-
-  .welcome-section h1 {
-    font-size: 4rem;
-  }
-
-  .welcome-section p {
-    font-size: 1.5rem;
-  }
-
-  .about-section h2 {
-    font-size: 2.5rem;
-  }
-}
 
 @include tablet {
   .welcome-content {
@@ -196,18 +170,6 @@
     left: 0;
   }
 
-  .welcome-section h1 {
-    font-size: 3rem;
-  }
-
-  .welcome-section p {
-    font-size: 1.5rem;
-  }
-
-  .about-section h2 {
-    font-size: 2rem;
-  }
-
   .about-content {
     flex-direction: column;
     align-items: center;
@@ -224,10 +186,6 @@
   .about-text {
     text-align: center;
   }
-
-  .about-text p {
-    font-size: 1.5rem;
-  }
 }
 
 @include mobile {
@@ -236,24 +194,8 @@
     top: $space-lg;
   }
 
-  .welcome-section h1 {
-    font-size: 2rem;
-  }
-
-  .welcome-section p {
-    font-size: 1rem;
-  }
-
   .about-section {
     padding: $space-sm 0 $space-lg 0;
-  }
-
-  .about-section h2 {
-    font-size: 1.5rem;
-  }
-
-  .about-text p {
-    font-size: 1rem;
   }
 }
 /* Animation pour masquer le texte */

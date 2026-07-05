@@ -4,7 +4,7 @@
 .project-card {
     background: $gradient-primary-soft;
     border-radius: 15px; /* Coins arrondis */
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Ombre légère pour un effet de profondeur */
+    box-shadow: $shadow-soft; /* Ombre légère pour un effet de profondeur */
     padding: $space-sm; /* Espacement intérieur */
     margin: $space-sm; /* Espacement extérieur pour séparer les cartes */
     transition: transform 0.3s ease; /* Effet de transition pour l'animation */
@@ -24,19 +24,11 @@
   }
 
   .project-card h3 {
-    font-family: "The Girl Next Door", cursive;
-    font-weight: 400;
-    font-style: normal;
-    font-size: 2rem; /* Taille de police pour le titre */
     margin: $space-xs 0; /* Espacement au-dessus et en dessous du titre */
     color: $color-white; /* Couleur de texte blanche pour un contraste élevé */
   }
 
   .project-card p {
-    font-family: "Courgette", cursive;
-    font-weight: 400;
-    font-style: normal;
-    font-size: 1.2rem; /* Taille de police pour la description */
     color: $color-white; /* Couleur de texte grise pour un contraste doux */
     margin-bottom: $space-sm; /* Espacement au-dessous de la description */
   }
@@ -65,28 +57,12 @@
       flex-basis: calc(100% - 40px); /* Une seule carte par ligne */
       margin: $space-sm; /* Réduire l'espacement extérieur */
     }
-
-    .project-card h3 {
-      font-size: 1.5rem; /* Réduire la taille de la police pour les petits écrans */
-    }
-
-    .project-card p {
-      font-size: 1rem; /* Réduire la taille de la police pour les petits écrans */
-    }
   }
 
   /* Pour les appareils moyens (tablettes) */
   @include tablet {
     .project-card {
       flex-basis: calc(50% - 40px); /* Deux cartes par ligne */
-    }
-
-    .project-card h3 {
-      font-size: 1.75rem; /* Ajuster la taille de la police */
-    }
-
-    .project-card p {
-      font-size: 1.1rem; /* Ajuster la taille de la police */
     }
   }
 
