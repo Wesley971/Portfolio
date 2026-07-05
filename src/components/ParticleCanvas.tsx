@@ -11,7 +11,7 @@ interface Particle {
 const PARTICLE_COUNT = 80
 const LINK_DISTANCE = 120
 const MOUSE_RADIUS = 150
-const GOLD = '201, 168, 76'
+const ACCENT = '79, 182, 166'
 
 function createParticle(w: number, h: number): Particle {
   const angle = Math.random() * Math.PI * 2
@@ -112,7 +112,7 @@ export default function ParticleCanvas() {
         // Draw dot
         ctx.beginPath()
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2)
-        ctx.fillStyle = `rgba(${GOLD}, 0.7)`
+        ctx.fillStyle = `rgba(${ACCENT}, 0.7)`
         ctx.fill()
       }
 
@@ -129,7 +129,7 @@ export default function ParticleCanvas() {
             ctx.beginPath()
             ctx.moveTo(a.x, a.y)
             ctx.lineTo(b.x, b.y)
-            ctx.strokeStyle = `rgba(${GOLD}, ${alpha})`
+            ctx.strokeStyle = `rgba(${ACCENT}, ${alpha})`
             ctx.lineWidth = 0.7
             ctx.stroke()
           }
