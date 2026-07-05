@@ -17,11 +17,6 @@ $color-paper: #f5f1fb; // teinte claire pour les rares plateaux "papier"
 $color-ember: #f2a65a; // unique accent chaud : statut, curseur, point actif
 $color-white: #ffffff;
 
-// Alias transitoires - encore references par ProjectCard/ProjectDetails
-// avant leur passage au bouton .btn ghost ; retires une fois ce chantier fini.
-$color-button: $color-violet;
-$color-button-hover: #cd7dd1;
-
 $gradient-primary: linear-gradient(135deg, $color-night, $color-violet, $color-indigo);
 $gradient-primary-soft: linear-gradient(
   135deg,

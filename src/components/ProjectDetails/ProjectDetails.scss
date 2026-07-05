@@ -1,109 +1,106 @@
 @use "../../styles/variables" as *;
 
 .project-details {
-    background: $gradient-primary-soft;
-    border-radius: 15px; /* Coins arrondis */
-    box-shadow: $shadow-soft; /* Ombre légère pour un effet de profondeur */
-    padding: $space-md; /* Espacement intérieur */
-    margin: 0 auto; /* Centrage horizontal, le degagement du header est gere par .main-content */
-    max-width: 85vh; /* Largeur maximale pour garder les détails uniformes */
-    width: calc(100% - 40px); /* Largeur par défaut avec marge de 20px de chaque côté */
-    text-align: center; /* Centrer le texte */
-    box-sizing: border-box; /* Inclut le padding et la bordure dans la largeur totale */
-    color: $color-white; /* Couleur de texte blanche pour contraste */
-    position: relative; /* Position relative pour les éléments positionnés absolument */
+  max-width: 960px;
+  margin: 0 auto;
+  padding: $space-xl;
 }
 
-.project-details h2 {
-    margin: $space-sm 0; /* Espacement au-dessus et en dessous du titre */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-xs;
+  font-family: $font-mono;
+  font-size: $font-size-small;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba($color-lilac, 0.7);
+  text-decoration: none;
+  margin-bottom: $space-lg;
+  transition: color 0.2s ease;
 }
 
-.project-details img {
-    width: 100%; /* Image prend toute la largeur du conteneur */
-    max-width: 60vh; /* Largeur maximale de l'image */
-    height: auto; /* Hauteur automatique pour garder les proportions */
-    border-radius: 10px; /* Coins légèrement arrondis pour les images */
-    margin: $space-sm 0; /* Espacement au-dessus et en dessous de l'image */
+.back-link .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
 }
 
-.project-details p {
-    color: #ddd; /* Couleur de texte gris clair */
-    margin-bottom: $space-sm; /* Espacement au-dessous du texte */
+.back-link:hover {
+  color: $color-lilac;
 }
 
-.project-details .project-description {
-    font-weight: 700; /* Texte en gras */
-    font-size: $font-size-h3; /* Taille de police plus grande */
-    background: linear-gradient(100deg, $color-violet, $color-white, $color-indigo); /* Dégradé de couleurs */
-    -webkit-background-clip: text; /* Nécessaire pour le dégradé de texte */
-    -webkit-text-fill-color: transparent; /* Nécessaire pour le dégradé de texte */
-    background-clip: text; /* Nécessaire pour le dégradé de texte */
-    color: transparent; /* Nécessaire pour le dégradé de texte */
+.project-details-media {
+  margin: 0 0 $space-lg;
 }
 
-.project-details .skills {
-    font-weight: bold; /* Texte en gras pour les compétences */
-    color: $color-white; /* Couleur de texte blanche */
-    margin-top: $space-sm; /* Espacement au-dessus des compétences */
+.project-details-media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  filter: grayscale(0.2);
 }
 
-.project-details .skills-description {
-    color: $color-white; /* Couleur de texte blanc */
-    margin-top: $space-sm; /* Espacement au-dessus de la description des compétences */
-    font-size: $font-size-h3; /* Taille de police pour la description des compétences */
-    font-weight: 700;
+.project-details-body .eyebrow {
+  display: block;
+  margin-bottom: $space-sm;
 }
 
-.project-details a {
-    display: inline-block; /* Affichage en ligne pour le lien */
-    padding: $space-sm; /* Espacement intérieur pour le lien */
-    background-color: $color-button; /* Couleur de fond du lien */
-    color: $color-white; /* Couleur de texte du lien */
-    border-radius: 10px; /* Coins arrondis pour le lien */
-    text-decoration: none; /* Pas de soulignement */
-    transition: background-color 0.5s ease-in-out; /* Effet de transition pour le changement de couleur */
-    margin: $space-md $space-sm $space-sm $space-sm; /* Espacement autour du lien */
+.project-details-body h2 {
+  color: $color-white;
+  margin-bottom: $space-md;
 }
 
-.project-details a:hover {
-    background-color: $color-button-hover; /* Changement de couleur au survol */
+.project-description {
+  font-size: $font-size-h3;
+  color: $color-lilac;
+  max-width: 60ch;
+  margin-bottom: $space-md;
+  line-height: 1.5;
 }
 
-.project-details .skills-label {
-    color: #2A1D6A; /* Couleur spécifique pour le label "Compétences" */
+.project-details-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-xs;
+  list-style: none;
+  margin: 0 0 $space-lg;
+  padding: 0;
 }
 
-/* Media queries pour la réactivité */
-
-/* Pour les écrans desktop/tablettes */
-@include desktop {
-    .project-details {
-        padding: $space-sm;
-    }
+.project-details-tags li {
+  font-family: $font-mono;
+  font-size: $font-size-mono;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba($color-lilac, 0.7);
+  border: 1px solid rgba($color-indigo, 0.6);
+  padding: 0.3em 0.7em;
 }
 
-/* Pour les petits écrans */
+.skills-description {
+  max-width: 65ch;
+  color: rgba($color-lilac, 0.85);
+  line-height: 1.7;
+  margin-bottom: $space-lg;
+}
+
+.project-details-status {
+  padding: $space-xl;
+  font-family: $font-mono;
+  color: rgba($color-lilac, 0.8);
+}
+
 @include tablet {
-    .project-details {
-        padding: $space-sm;
-    }
-    .project-details img {
-        max-width: 50vh;
-    }
-    .project-details a {
-        padding: $space-xs;
-    }
+  .project-details {
+    padding: $space-lg $space-md;
+  }
 }
 
-/* Pour les très petits écrans */
 @include mobile {
-    .project-details {
-        padding: $space-xs;
-    }
-    .project-details img {
-        max-width: 40vh;
-    }
-    .project-details a {
-        padding: $space-xs;
-    }
+  .project-details {
+    padding: $space-md;
+  }
 }
