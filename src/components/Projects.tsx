@@ -6,6 +6,7 @@ interface Project {
   tags: string[];
   big?: boolean;
   mockupLabel: string;
+  image?: string;
 }
 
 export const projects: Project[] = [
@@ -93,7 +94,15 @@ export default function Projects() {
                 .join(" ")}
             >
               <div className="pmock">
-                <span className="pmock-lbl">{p.mockupLabel}</span>
+                {p.image ? (
+                  <img
+                    className="pmock-img"
+                    src={`${import.meta.env.BASE_URL}${p.image}`}
+                    alt={p.name}
+                  />
+                ) : (
+                  <span className="pmock-lbl">{p.mockupLabel}</span>
+                )}
               </div>
               <div className="pinfo">
                 <div>

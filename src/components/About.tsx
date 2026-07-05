@@ -34,7 +34,7 @@ export default function About() {
         <p className="lbl rv">Profil</p>
         <div className="about-grid rv d1">
           <div className="photo">
-            <img src="/photo.jpg" alt="Wesley Abdoul" />
+            <img src={`${import.meta.env.BASE_URL}photo.jpg`} alt="Wesley Abdoul" />
           </div>
 
           <div>
