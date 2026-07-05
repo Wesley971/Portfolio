@@ -1,71 +1,44 @@
 @use "../../styles/variables" as *;
 
-/* Styles pour le conteneur de bienvenue */
-.welcome-container {
+.hero {
   position: relative;
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
   align-items: center;
-  padding: $space-lg;
-  min-height: 94vh;
-}
-
-.background-image {
-  position: absolute;
-  top: $space-sm;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  opacity: 0.5; /* Ajustez l'opacité pour obtenir l'effet souhaité */
-}
-
-.welcome-content {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   gap: $space-lg;
-  z-index: 2;
-  background: $gradient-primary-soft;
-  padding: $space-sm;
-  border-radius: 10px;
-  height: 45vh;
+  min-height: 90vh;
+  padding: $space-xl 0 $space-xl $space-xl;
 }
 
-.welcome-section {
-  text-align: left;
-  color: $color-lilac;
-  flex: 1;
-  width: 15vh;
+.hero-copy {
+  max-width: 42ch;
 }
 
-.welcome-section h1 {
-  display: inline-block;
-  position: relative;
-  transition: opacity 0.5s ease-in-out;
-}
-
-.welcome-section h1.loading {
-  opacity: 0;
-}
-
-.welcome-section p {
-  font-size: $font-size-h3;
-  color: $color-white;
+.hero-copy .eyebrow {
   margin-bottom: $space-md;
 }
 
-.welcome-image {
-  flex: 1;
-  text-align: center;
-  min-width: 300px;
+.hero-copy h1 {
+  transition: opacity 0.5s ease-in-out;
 }
 
-.welcome-image img {
-  width: 65%;
-  height: auto;
-  border-radius: 10px;
+.hero-copy h1.fade-out {
+  opacity: 0;
+}
+
+.hero-copy h1.fade-in {
+  opacity: 1;
+}
+
+.hero-lede {
+  max-width: 34ch;
+  margin-top: $space-md;
+  color: rgba($color-lilac, 0.8);
+  line-height: 1.6;
+}
+
+.hero-copy .btn {
+  margin-top: $space-lg;
 }
 
 .wave {
@@ -85,128 +58,137 @@
   100% { transform: rotate(0deg); }
 }
 
-/* Styles pour la section de présentation */
-.about-section {
-  background-color: #070717;
-  padding: $space-sm 0 $space-xl 0;
-  border-radius: 10px;
-  margin-top: $space-md;
-  box-shadow: $shadow-soft;
-  color: $color-indigo;
-  text-align: center;
+@include reduced-motion {
+  .wave {
+    animation: none;
+  }
+}
+
+.hero-figure {
+  position: relative;
+  margin: 0;
+  justify-self: end;
+  width: 100%;
+}
+
+.hero-figure::before {
+  content: "";
+  position: absolute;
+  inset: -15%;
+  background: radial-gradient(circle at 60% 40%, rgba($color-violet, 0.35), transparent 65%);
+  filter: blur(30px);
+  z-index: 0;
+}
+
+.hero-figure img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  margin-left: auto;
+}
+
+/* Section "A propos" : colonnes asymetriques, pas de carte centree */
+.about {
+  display: grid;
+  grid-template-columns: 0.8fr 1.4fr 0.8fr;
+  gap: $space-lg;
+  padding: $space-xl;
+  border-top: 1px solid rgba($color-indigo, 0.5);
+}
+
+.about-heading {
   display: flex;
-  justify-content: center;
   flex-direction: column;
-  align-items: center;
-  background-image: url("#{$base-path}images/Violet.jpg"); /* Remplacez par l'URL de votre image de fond */
-  background-size: cover;
+  gap: $space-md;
 }
 
-.about-section h2 {
-  margin-bottom: $space-sm;
-  color: $color-white; /* Utilisation de la même couleur pour la cohérence */
-}
-
-.about-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 70%;
-  flex-direction: row;
-}
-
-.about-text {
-  width: 60%;
+.about-heading h2 {
+  color: $color-white;
 }
 
 .about-text p {
-  line-height: 1.6;
-  margin-bottom: $space-sm;
-  color: $color-white;
+  max-width: 62ch;
+  line-height: 1.7;
+  margin-bottom: $space-md;
+  color: rgba($color-lilac, 0.85);
 }
 
 .about-text p:last-child {
   margin-bottom: 0;
 }
 
-.about-image {
-  width: 30%;
-  margin-left: $space-sm;
+.about-portrait {
+  margin: 0;
+  align-self: start;
 }
 
-.about-image img {
-  max-width: 100%;
+.about-portrait img {
+  width: 100%;
   height: auto;
-  border-radius: 10px;
+  border: 1px solid rgba($color-indigo, 0.6);
+  filter: grayscale(0.6);
+  transition: filter 0.4s ease;
+}
+
+.about-portrait:hover img {
+  filter: grayscale(0);
 }
 
 /* Média queries pour la réactivité */
-@include desktop-up {
-  .welcome-image img {
-    max-width: 50%;
+@include desktop {
+  .hero {
+    padding: $space-lg 0 $space-lg $space-md;
+  }
+
+  .about {
+    grid-template-columns: 1fr 1.6fr;
+    padding: $space-lg $space-md;
+  }
+
+  .about-portrait {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    max-width: 220px;
   }
 }
 
 @include tablet {
-  .welcome-content {
-    flex-direction: column;
-    text-align: center;
+  .hero {
+    grid-template-columns: 1fr;
+    padding: $space-lg $space-md;
+    min-height: unset;
+    gap: $space-md;
   }
 
-  .welcome-section, .welcome-image {
-    min-width: 100%;
-    padding: 0 $space-md;
+  .hero-figure {
+    justify-self: center;
   }
 
-  .welcome-image img {
-    width: 50%;
+  .hero-figure img {
+    max-width: 320px;
+    margin: 0 auto;
   }
 
-  .about-content {
-    flex-direction: column;
-    align-items: center;
+  .about {
+    grid-template-columns: 1fr;
+    padding: $space-lg $space-md;
   }
 
-  .about-text, .about-image {
-    width: 100%;
-    margin-left: 0;
-  }
-  .about-image {
-     margin-top: $space-sm;
-  }
-
-  .about-text {
-    text-align: center;
+  .about-portrait {
+    max-width: 200px;
   }
 }
 
 @include mobile {
-  .welcome-container {
+  .hero {
     padding: $space-md;
   }
 
-  .about-section {
-    padding: $space-sm 0 $space-lg 0;
+  .about {
+    padding: $space-md;
   }
-}
-/* Animation pour masquer le texte */
-@keyframes fadeOut {
-  0% { opacity: 1; }
-  100% { opacity: 0; }
-}
-
-/* Animation pour afficher le texte */
-@keyframes fadeIn {
-  0% { opacity: 0; }
-  100% { opacity: 1; }
-}
-
-/* Applique l'animation de masquage */
-.welcome-section h1.fade-out {
-  animation: fadeOut 0.5s forwards;
-}
-
-/* Applique l'animation d'affichage */
-.welcome-section h1.fade-in {
-  animation: fadeIn 0.5s forwards;
 }

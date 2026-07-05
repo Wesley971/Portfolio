@@ -1,14 +1,15 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 
 const HomePage = () => {
   // Déclaration des états pour le texte de bienvenue et l'état de chargement
-  const [welcomeText, setWelcomeText] = useState("Welcome to My Portfolio");
+  const [welcomeText, setWelcomeText] = useState("Je code la nuit.");
   const [loading, setLoading] = useState(false);
 
   // useEffect pour changer le texte de bienvenue toutes les 5 secondes
   useEffect(() => {
     // Liste des textes de bienvenue à alterner
-    const texts = ["Welcome to My Portfolio", "Bienvenue sur mon Portfolio"];
+    const texts = ["Je code la nuit.", "Je pense en couleurs."];
     let index = 0;
 
     // Intervalle pour changer le texte
@@ -34,37 +35,37 @@ const HomePage = () => {
   return (
     <div className="homepage">
       <main>
-        {/* Conteneur pour la section de bienvenue */}
-        <div className="welcome-container">
-          <div className="background-image"></div>
-          <div className="welcome-content">
-            <section className="welcome-section">
-              {/* Texte de bienvenue avec animation de fondu */}
-              <h1
-                className={`welcome-text ${loading ? "fade-out" : "fade-in"}`}
-              >
-                {welcomeText} <span className="wave" aria-hidden="true">👋</span>
-              </h1>
-              <p>Discover my projects and skills.</p>
-            </section>
-            <div className="welcome-image">
-              <img src="./images/coding.png" alt="Coding" />
-            </div>
+        <section className="hero">
+          <div className="hero-copy">
+            <span className="eyebrow">Atelier nocturne — Wesley Abdoul</span>
+            <h1 className={loading ? "fade-out" : "fade-in"}>
+              {welcomeText} <span className="wave" aria-hidden="true">👋</span>
+            </h1>
+            <p className="hero-lede">
+              Développeur front-end — j&apos;assemble des interfaces nettes et je
+              soigne les détails qu&apos;on ne remarque qu&apos;à l&apos;usage.
+            </p>
+            <Link className="btn" to="/projects">Voir mes projets</Link>
           </div>
-        </div>
+          <figure className="hero-figure">
+            <img src="./images/coding.png" alt="Illustration d'un développeur au travail" />
+          </figure>
+        </section>
 
-        {/* Section "About Me" */}
-        <section className="about-section">
-          <h2>About Me</h2>
-          <div className="about-content">
+        <section className="about" id="about">
+          <div className="about-heading">
+            <span className="eyebrow">À propos</span>
+            <h2>Rigueur d&apos;ingénieur, regard d&apos;artiste.</h2>
+          </div>
+          <div className="about-body">
             <div className="about-text">
               <p>{description1}</p>
               <p>{description2}</p>
               <p>{description3}</p>
             </div>
-            <div className="about-image">
-              <img src="./images/portrait.webp" alt="About me" />
-            </div>
+            <figure className="about-portrait">
+              <img src="./images/portrait.webp" alt="Portrait de Wesley Abdoul" />
+            </figure>
           </div>
         </section>
       </main>
