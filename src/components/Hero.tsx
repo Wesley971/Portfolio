@@ -18,10 +18,8 @@ export default function Hero() {
 
     const onScroll = () => {
       const y = window.scrollY
-      if (y < window.innerHeight) {
-        heroLeft.style.transform = `translateY(${y * 0.13}px)`
-        if (availDone) avail.style.transform = `translateY(${y * 0.07}px)`
-      }
+      heroLeft.style.transform = `translateY(${y * 0.13}px)`
+      if (availDone) avail.style.transform = `translateY(${y * 0.07}px)`
     }
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
