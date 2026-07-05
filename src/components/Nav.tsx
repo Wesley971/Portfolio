@@ -47,8 +47,8 @@ export default function Nav() {
     return () => { el.removeEventListener('mouseenter', onEnter); if (timerId) clearInterval(timerId) }
   }, [])
 
-  const cls = (id: string, gold = false) =>
-    [gold ? 'gc' : '', activeId === id ? 'active' : ''].filter(Boolean).join(' ') || undefined
+  const cls = (id: string, accent = false) =>
+    [accent ? 'gc' : '', activeId === id ? 'active' : ''].filter(Boolean).join(' ') || undefined
 
   return (
     <nav className={scrolled ? 'sc' : undefined}>

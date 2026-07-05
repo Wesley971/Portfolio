@@ -1,10 +1,10 @@
 const items = [
-  { name: "React", cat: "Frontend", gold: false },
-  { name: "TypeScript", cat: "Langage", gold: false },
-  { name: "NestJS", cat: "Backend", gold: false },
-  { name: "Prisma", cat: "ORM / BDD", gold: false },
-  { name: "Docker", cat: "DevOps", gold: false },
-  { name: "Node.js", cat: "Runtime", gold: false },
+  { name: "React", cat: "Frontend", accent: false },
+  { name: "TypeScript", cat: "Langage", accent: false },
+  { name: "NestJS", cat: "Backend", accent: false },
+  { name: "Prisma", cat: "ORM / BDD", accent: false },
+  { name: "Docker", cat: "DevOps", accent: false },
+  { name: "Node.js", cat: "Runtime", accent: false },
 ];
 
 export default function Stack() {
@@ -21,7 +21,7 @@ export default function Stack() {
             >
               <div
                 className="sdot"
-                style={{ background: item.gold ? "var(--gold)" : "var(--br)" }}
+                style={{ background: item.accent ? "var(--accent)" : "var(--br)" }}
               />
               <div className="sname">{item.name}</div>
               <div className="scat">{item.cat}</div>
