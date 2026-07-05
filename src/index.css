@@ -5,7 +5,7 @@
   --br-sub:#211F1B;
   --br:    #2E2C27;
   --txt:   #E8E2D5;
-  --muted: #6A6358;
+  --muted: #8C8272;
   --gold:  #B8962E;
   --goldh: #C9A84C;
   --disp:  'Cormorant Garamond', serif;
@@ -495,4 +495,30 @@ footer span { font-family: var(--mono); font-size: 11px; letter-spacing: .15em; 
   0%   { top: -60%;  opacity: 1; }
   80%  { top: 120%;  opacity: .4; }
   100% { top: 120%;  opacity: 0; }
+}
+
+/* ─── RESPONSIVE (≤768px) ────────────────────────────────── */
+@media (max-width: 768px) {
+  :root { --g: 24px; }
+
+  .hero-fn, .hero-ln { font-size: clamp(48px, 13vw, 88px); }
+  .ctitle { font-size: clamp(40px, 11vw, 80px); }
+
+  .hero-body {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 32px;
+    padding-bottom: 0;
+  }
+
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .photo { width: 100%; max-width: 280px; margin: 0 auto; }
+
+  .sgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 10px; }
+  .sgrid .sitem { padding: 0; border-right: none; }
+  .sname { font-size: 15px; }
+
+  nav ul { gap: 16px; }
+  nav a { font-size: 9px; letter-spacing: .12em; }
 }
