@@ -44,10 +44,10 @@ export default function Hero() {
         <div className="wrap hero-body">
           <div className="hero-left" ref={heroLeftRef}>
             <p className="hero-tags">Full-Stack &middot; React &middot; NestJS &middot; Docker</p>
-            <div>
+            <h1>
               <span className="hero-fn">Wesley</span>
               <span className="hero-ln">Abdoul</span>
-            </div>
+            </h1>
             <div className="hero-bar" />
             <p className="hero-sub">Développeur Full-Stack</p>
           </div>
