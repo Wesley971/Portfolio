@@ -1,152 +1,120 @@
 @use "../../styles/variables" as *;
 
-/* Styles pour la page de contact */
-.contact-page {
-  background-image: url("#{$base-path}images/mail.png"); /* Remplacez par l'URL de votre image de fond */
-  background-position: center;
-  background-size: contain;
-  background-repeat: no-repeat;
-  color: $color-lilac;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  padding: $space-lg $space-md; /* Espacement interne pour donner de l'air au contenu */
-}
-
 .contact-section {
-  text-align: center;
-  max-width: 1200px; /* Augmentation de la largeur maximale */
-  width: 100%;
-  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: $space-xl;
+  min-height: 80vh;
+  padding: $space-xl 0 $space-xl $space-xl;
 }
 
-.contact-section h2 {
-  margin-bottom: $space-sm;
+.contact-copy {
+  max-width: 46ch;
+}
+
+.contact-copy .eyebrow {
+  display: block;
+  margin-bottom: $space-md;
+}
+
+.contact-copy h2 {
   color: $color-white;
 }
 
-.contact-section p {
-  font-size: $font-size-h3;
-  margin-bottom: $space-sm;
-  color: $color-white;
+.contact-lede {
+  margin-top: $space-md;
+  color: rgba($color-lilac, 0.85);
+  line-height: 1.6;
 }
 
-.contact-section a {
+.contact-lede a {
   color: $color-lilac;
-  text-decoration: none;
-  font-weight: bold;
-  transition: color 0.3s ease;
+  text-decoration: underline;
+  text-decoration-color: rgba($color-lilac, 0.4);
+  text-underline-offset: 3px;
 }
 
-.contact-section a:hover {
+.contact-lede a:hover {
   color: $color-violet;
 }
 
-.contact-content {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  /* Espacement entre le formulaire et l'image */
-}
-
 .contact-form {
-  background-color: rgba($color-indigo, 0.5); /* Augmentation de l'opacité pour rendre le formulaire plus visible */
-  padding: $space-md; /* Augmentation de l'espacement interne */
-  border-radius: 10px;
-  box-shadow: $shadow-soft; /* Ombre pour un effet de profondeur */
-  border: 2px solid $color-lilac; /* Ajout d'une bordure pour améliorer la visibilité */
-  width: 100%; /* Le formulaire prend toute la largeur disponible */
-  max-width: 600px; /* Limite la largeur maximale du formulaire */
-  flex-shrink: 0; /* Empêche le formulaire de rétrécir */
+  margin-top: $space-lg;
 }
 
 .form-group {
-  margin-bottom: $space-sm;
-  text-align: left;
+  margin-bottom: $space-lg;
 }
 
 .form-group label {
   display: block;
-  margin-top: 0;
   margin-bottom: $space-xs;
-  color: $color-white;
+  font-family: $font-mono;
+  font-size: $font-size-mono;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba($color-lilac, 0.6);
 }
 
+/* Champs "underline" : pas de boite blanche arrondie */
 .form-group input,
 .form-group textarea {
   width: 100%;
-  padding: $space-xs;
+  padding: $space-xs 0;
   border: none;
-  border-radius: 5px;
-  box-sizing: border-box;
+  border-bottom: 1px solid rgba($color-lilac, 0.4);
+  border-radius: 0;
+  background: transparent;
+  color: $color-white;
+  font-family: $font-body;
+  font-size: $font-size-body;
+  resize: vertical;
+  transition: border-color 0.2s ease;
 }
 
 .form-group input:focus,
 .form-group textarea:focus {
   outline: none;
-  box-shadow: 0 0 5px $color-lilac;
+  border-color: $color-ember;
 }
 
-button {
-  background-color: $color-lilac;
-  color: #070717;
-  border: none;
-  padding: $space-xs $space-sm;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
+.contact-figure {
+  margin: 0;
+  justify-self: end;
+  width: 100%;
 }
 
-button:hover {
-  background-color: $color-violet;
-}
-
-.contact-image {
-  flex-shrink: 0; /* Empêche l'image de rétrécir */
-}
-
-.contact-image img {
-  max-width: 300px; /* Ajustez la taille de l'image selon vos besoins */
+.contact-figure img {
+  display: block;
+  width: 100%;
+  max-width: 380px;
   height: auto;
-  border-radius: 10px;
-  box-shadow: $shadow-soft;
+  margin-left: auto;
+  opacity: 0.9;
 }
 
-/* Media Queries */
-
-/* Pour les petits écrans (mobiles) */
-@include tablet {
-  .contact-form {
-    padding: $space-sm;
-    max-width: 80%;
-  }
-
-  .contact-image img {
-    max-width: 200px;
-  }
-}
-
-/* Pour les écrans moyens (tablettes) */
 @include desktop {
-  .contact-form {
-    padding: $space-md;
-    max-width: 100%;
-  }
-
-  .contact-image img {
-    max-width: 250px;
+  .contact-section {
+    padding: $space-lg 0 $space-lg $space-md;
   }
 }
 
-/* Pour les grands écrans (desktops) */
-@include desktop-up {
-  .contact-form {
-    padding: $space-md;
-    max-width: 600px;
+@include tablet {
+  .contact-section {
+    grid-template-columns: 1fr;
+    min-height: unset;
+    padding: $space-lg $space-md;
+    gap: $space-md;
   }
 
-  .contact-image img {
-    max-width: 300px;
+  .contact-figure {
+    display: none;
+  }
+}
+
+@include mobile {
+  .contact-section {
+    padding: $space-md;
   }
 }

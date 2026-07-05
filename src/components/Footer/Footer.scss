@@ -1,20 +1,42 @@
 @use "../../styles/variables" as *;
 
-footer {
-    background: $gradient-primary;
-    color: $color-lilac;
-    text-align: center;
-    font-size: $font-size-small;
-    padding: 0 0 $space-sm 0;
-    width: 100%;
-    box-sizing: border-box;
+.site-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: $space-sm;
+    padding: $space-md $space-lg;
+    border-top: 1px solid rgba($color-indigo, 0.5);
 }
 
-footer a {
-    color: $color-indigo;
+.site-footer .eyebrow {
+    margin: 0;
+}
+
+.footer-links {
+    display: flex;
+    gap: $space-md;
+}
+
+.footer-links a {
+    font-family: $font-mono;
+    font-size: $font-size-mono;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba($color-lilac, 0.7);
     text-decoration: none;
-    font-weight: bold;
-    padding: $space-xs $space-sm;
-    border-radius: 5px;
-    transition: background-color 0.3s ease;
+    transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: $color-lilac;
+}
+
+@include mobile {
+    .site-footer {
+        padding: $space-md;
+        justify-content: center;
+        text-align: center;
+    }
 }
