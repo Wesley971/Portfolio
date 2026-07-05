@@ -34,7 +34,14 @@ export default function About() {
         <p className="lbl rv">Profil</p>
         <div className="about-grid rv d1">
           <div className="photo">
-            <img src={`${import.meta.env.BASE_URL}photo.jpg`} alt="Wesley Abdoul" />
+            <picture>
+              <source srcSet={`${import.meta.env.BASE_URL}photo.webp`} type="image/webp" />
+              <img
+                src={`${import.meta.env.BASE_URL}photo.jpg`}
+                alt="Wesley Abdoul"
+                loading="lazy"
+              />
+            </picture>
           </div>
 
           <div>
