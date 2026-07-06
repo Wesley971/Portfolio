@@ -109,7 +109,7 @@ export const projects: Project[] = [
   },
 ];
 
-const MODAL_CLOSE_MS = 550;
+const MODAL_CLOSE_MS = 520;
 
 export default function Projects() {
   const sectionRef = useRef<HTMLElement>(null);

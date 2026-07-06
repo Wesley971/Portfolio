@@ -2,7 +2,24 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import type { Project } from "./Projects";
 
-const TRANSITION_MS = 550;
+const OPEN_MS = 560;
+const CLOSE_MS = 520;
+
+// Stagger order: tl + br land first (the pair already used on the About photo),
+// tr + bl complete the frame a beat later — the panel "finishes" the motif.
+const CORNERS = [
+  { key: "tl", cls: "mc-tl" },
+  { key: "br", cls: "mc-br" },
+  { key: "tr", cls: "mc-tr" },
+  { key: "bl", cls: "mc-bl" },
+] as const;
+
+const CORNER_COLLAPSED = [
+  "translate(8px, 8px) scale(.75)",
+  "translate(-8px, -8px) scale(.75)",
+  "translate(-8px, 8px) scale(.75)",
+  "translate(8px, -8px) scale(.75)",
+];
 
 interface ProjectModalProps {
   project: Project;
@@ -20,15 +37,19 @@ export default function ProjectModal({
   const overlayRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const cornerRefs = useRef<Array<HTMLSpanElement | null>>([]);
 
   const reducedMotion =
     typeof window !== "undefined" &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Opening — morph from the clicked card's rect up to the panel's resting position
+  // Opening — the backdrop pulls out of focus while the panel morphs up from the
+  // clicked card's rect; once it lands, the four corner brackets snap into place
+  // in two beats, completing the frame.
   useLayoutEffect(() => {
     const panel = panelRef.current;
     const overlay = overlayRef.current;
+    const corners = cornerRefs.current;
     if (!panel || !overlay) return;
 
     if (reducedMotion) {
@@ -37,6 +58,9 @@ export default function ProjectModal({
       requestAnimationFrame(() => {
         panel.style.opacity = "1";
         overlay.style.opacity = "1";
+      });
+      corners.forEach((el) => {
+        if (el) el.style.opacity = "1";
       });
       closeBtnRef.current?.focus();
       return;
@@ -52,36 +76,63 @@ export default function ProjectModal({
     panel.style.transition = "none";
     panel.style.transform = `translate(${dx}px, ${dy}px) scale(${scaleX}, ${scaleY})`;
     panel.style.opacity = "0.5";
-    panel.style.setProperty("--corner-op", "0");
+
+    overlay.style.transition = "none";
+    overlay.style.backdropFilter = "blur(0px)";
+
+    corners.forEach((el, i) => {
+      if (!el) return;
+      el.style.transition = "none";
+      el.style.opacity = "0";
+      el.style.transform = CORNER_COLLAPSED[i];
+    });
 
     void panel.offsetHeight; // force reflow before animating to the resting state
 
     requestAnimationFrame(() => {
-      panel.style.transition = `transform ${TRANSITION_MS}ms cubic-bezier(.16,1,.3,1), opacity ${
-        TRANSITION_MS * 0.6
+      panel.style.transition = `transform ${OPEN_MS}ms cubic-bezier(.16,1,.3,1), opacity ${
+        OPEN_MS * 0.6
       }ms ease`;
       panel.style.transform = "translate(0, 0) scale(1, 1)";
       panel.style.opacity = "1";
-      overlay.style.transition = `opacity ${TRANSITION_MS}ms ease`;
+
+      overlay.style.transition = `opacity ${OPEN_MS * 0.6}ms ease, backdrop-filter ${
+        OPEN_MS * 0.6
+      }ms ease`;
       overlay.style.opacity = "1";
-      // corner brackets settle in just after the morph lands — a focus-lock moment
+      overlay.style.backdropFilter = "blur(10px)";
+
+      // corners assemble just after the morph substantially lands — a distinct
+      // second beat, separate from the backdrop's defocus and the panel's arrival
       window.setTimeout(() => {
-        panel.style.setProperty("--corner-op", "1");
-      }, TRANSITION_MS * 0.7);
+        corners.forEach((el, i) => {
+          if (!el) return;
+          el.style.transition = `opacity 260ms cubic-bezier(.16,1,.3,1) ${i * 55}ms, transform 260ms cubic-bezier(.16,1,.3,1) ${i * 55}ms`;
+          el.style.opacity = "1";
+          el.style.transform = "translate(0, 0) scale(1)";
+        });
+      }, OPEN_MS * 0.6);
     });
 
     closeBtnRef.current?.focus();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Closing — reverse the morph back onto the origin card
+  // Closing — the frame disassembles quickly while the panel reverses its morph
+  // back onto the origin card and the backdrop returns to focus.
   useEffect(() => {
     if (!isClosing) return;
     const panel = panelRef.current;
     const overlay = overlayRef.current;
+    const corners = cornerRefs.current;
     if (!panel || !overlay) return;
 
-    panel.style.setProperty("--corner-op", "0");
+    corners.forEach((el, i) => {
+      if (!el) return;
+      el.style.transition = "opacity 140ms ease, transform 140ms ease";
+      el.style.opacity = "0";
+      el.style.transform = CORNER_COLLAPSED[i];
+    });
 
     if (reducedMotion) {
       panel.style.transition = "opacity .2s ease";
@@ -97,14 +148,15 @@ export default function ProjectModal({
     const dx = originRect.left + originRect.width / 2 - (current.left + current.width / 2);
     const dy = originRect.top + originRect.height / 2 - (current.top + current.height / 2);
 
-    panel.style.transition = `transform ${TRANSITION_MS}ms cubic-bezier(.4,0,.2,1), opacity ${
-      TRANSITION_MS * 0.6
+    panel.style.transition = `transform ${CLOSE_MS}ms cubic-bezier(.4,0,.2,1), opacity ${
+      CLOSE_MS * 0.6
     }ms ease`;
     panel.style.transform = `translate(${dx}px, ${dy}px) scale(${scaleX}, ${scaleY})`;
     panel.style.opacity = "0.4";
 
-    overlay.style.transition = `opacity ${TRANSITION_MS}ms ease`;
+    overlay.style.transition = `opacity ${CLOSE_MS}ms ease, backdrop-filter ${CLOSE_MS}ms ease`;
     overlay.style.opacity = "0";
+    overlay.style.backdropFilter = "blur(0px)";
   }, [isClosing]);
 
   useEffect(() => {
@@ -134,6 +186,17 @@ export default function ProjectModal({
         aria-modal="true"
         aria-labelledby={titleId}
       >
+        {CORNERS.map((c, i) => (
+          <span
+            key={c.key}
+            ref={(el) => {
+              cornerRefs.current[i] = el;
+            }}
+            className={`modal-corner ${c.cls}`}
+            aria-hidden="true"
+          />
+        ))}
+
         <button
           ref={closeBtnRef}
           type="button"
@@ -144,33 +207,35 @@ export default function ProjectModal({
           ×
         </button>
 
-        <p className="modal-eyebrow" id={titleId}>
-          {project.name}
-        </p>
-        <p className="modal-tagline">{d.tagline}</p>
+        <div className="modal-scroll">
+          <p className="modal-eyebrow" id={titleId}>
+            {project.name}
+          </p>
+          <p className="modal-tagline">{d.tagline}</p>
 
-        <div className="modal-section">
-          <p className="lbl">Contexte</p>
-          <p className="modal-text">{d.context}</p>
-        </div>
+          <div className="modal-section">
+            <p className="lbl">Contexte</p>
+            <p className="modal-text">{d.context}</p>
+          </div>
 
-        <div className="modal-section">
-          <p className="lbl">Stack</p>
-          <ul className="modal-stack">
-            {d.stack.map((s) => (
-              <li key={s}>{s}</li>
-            ))}
-          </ul>
-        </div>
+          <div className="modal-section">
+            <p className="lbl">Stack</p>
+            <ul className="modal-stack">
+              {d.stack.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ul>
+          </div>
 
-        <div className="modal-section">
-          <p className="lbl">Ce que j'ai construit</p>
-          <p className="modal-text">{d.achievements}</p>
-        </div>
+          <div className="modal-section">
+            <p className="lbl">Ce que j'ai construit</p>
+            <p className="modal-text">{d.achievements}</p>
+          </div>
 
-        <div className="modal-section">
-          <p className="lbl">{d.closingLabel}</p>
-          <p className="modal-text">{d.closing}</p>
+          <div className="modal-section">
+            <p className="lbl">{d.closingLabel}</p>
+            <p className="modal-text">{d.closing}</p>
+          </div>
         </div>
       </div>
     </div>,
