@@ -15,6 +15,11 @@ gsap.registerPlugin(ScrollTrigger)
 
 export default function App() {
   useEffect(() => {
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+    if (reducedMotion) return
+
     const io = new IntersectionObserver(
       entries => {
         entries.forEach(e => {
