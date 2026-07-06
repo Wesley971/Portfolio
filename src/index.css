@@ -84,6 +84,10 @@ body::after {
 .rv.d2 { transition-delay: .2s; }
 .rv.d3 { transition-delay: .3s; }
 
+@media (prefers-reduced-motion: reduce) {
+  .rv { opacity: 1; transform: none; transition: none; }
+}
+
 /* ─── NAV ────────────────────────────────────────────────── */
 nav {
   position: fixed;
@@ -98,6 +102,7 @@ nav {
 nav.sc {
   background: rgba(12,11,9,.94);
   border-bottom: 1px solid var(--br-sub);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
 .nav-logo {
@@ -120,7 +125,7 @@ nav a.gc { color: var(--accent); }
 nav a.gc:hover, nav a.gc.active { color: var(--accent-h); }
 
 /* ─── HERO ───────────────────────────────────────────────── */
-#hero { position: relative; height: 100vh; min-height: 720px; }
+#hero { position: relative; height: 100vh; height: 100dvh; min-height: 720px; }
 .hero-body {
   height: 100%;
   display: flex;
@@ -399,6 +404,7 @@ nav a.gc:hover, nav a.gc.active { color: var(--accent-h); }
   justify-content: center;
   padding: 48px;
   background: rgba(12,11,9,.86);
+  -webkit-backdrop-filter: blur(0px);
   backdrop-filter: blur(0px);
 }
 .modal-panel {
