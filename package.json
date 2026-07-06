@@ -8,7 +8,8 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist"
+    "deploy": "gh-pages -d dist",
+    "lint:css": "stylelint src/index.css"
   },
   "dependencies": {
     "gsap": "^3.15.0",
@@ -21,6 +22,7 @@
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.1",
     "gh-pages": "^6.3.0",
+    "stylelint": "^17.14.0",
     "typescript": "^5.5.3",
     "vite": "^5.4.2"
   }

@@ -11,7 +11,8 @@ interface Particle {
 const PARTICLE_COUNT = 80
 const LINK_DISTANCE = 120
 const MOUSE_RADIUS = 150
-const ACCENT = '79, 182, 166'
+// Fallback mirrors --accent-rgb in index.css, used only if the custom property can't be read.
+const FALLBACK_ACCENT_RGB = '79, 182, 166'
 
 function createParticle(w: number, h: number): Particle {
   const angle = Math.random() * Math.PI * 2
@@ -35,6 +36,9 @@ export default function ParticleCanvas() {
     if (!ctx) return
 
     const isCoarse = window.matchMedia('(pointer: coarse)').matches
+    const accentRgb =
+      getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').trim() ||
+      FALLBACK_ACCENT_RGB
     let mouse = { x: -9999, y: -9999 }
 
     const initSize = () => {
@@ -112,7 +116,7 @@ export default function ParticleCanvas() {
         // Draw dot
         ctx.beginPath()
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2)
-        ctx.fillStyle = `rgba(${ACCENT}, 0.7)`
+        ctx.fillStyle = `rgba(${accentRgb}, 0.7)`
         ctx.fill()
       }
 
@@ -129,7 +133,7 @@ export default function ParticleCanvas() {
             ctx.beginPath()
             ctx.moveTo(a.x, a.y)
             ctx.lineTo(b.x, b.y)
-            ctx.strokeStyle = `rgba(${ACCENT}, ${alpha})`
+            ctx.strokeStyle = `rgba(${accentRgb}, ${alpha})`
             ctx.lineWidth = 0.7
             ctx.stroke()
           }

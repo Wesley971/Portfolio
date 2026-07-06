@@ -1,0 +1,8 @@
+{
+  "rules": {
+    "color-no-hex": true,
+    "declaration-property-value-disallowed-list": {
+      "/.*/": ["/rgba?\\(\\s*\\d/"]
+    }
+  }
+}
