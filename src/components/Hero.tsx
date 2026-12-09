@@ -1,72 +1,21 @@
-import { useEffect, useRef } from 'react'
-import ParticleCanvas from './ParticleCanvas'
-
 export default function Hero() {
-  const heroLeftRef = useRef<HTMLDivElement>(null)
-  const availRef    = useRef<HTMLDivElement>(null)
-  const scrlRef     = useRef<HTMLDivElement>(null)
-
-  // Parallax — wait for avail slideR animation before applying transform to it
-  useEffect(() => {
-    const heroLeft = heroLeftRef.current
-    const avail    = availRef.current
-    if (!heroLeft || !avail) return
-
-    let availDone = false
-    const onAnimEnd = () => { availDone = true }
-    avail.addEventListener('animationend', onAnimEnd, { once: true })
-
-    const onScroll = () => {
-      const y = window.scrollY
-      heroLeft.style.transform = `translateY(${y * 0.13}px)`
-      if (availDone) avail.style.transform = `translateY(${y * 0.07}px)`
-    }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  // Scroll indicator — hide on first scroll
-  useEffect(() => {
-    const scrl = scrlRef.current
-    if (!scrl) return
-    let hidden = false
-    const onScroll = () => {
-      if (!hidden && window.scrollY > 80) { hidden = true; scrl.classList.add('out') }
-    }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
   return (
-    <section id="hero" style={{ position: 'relative', overflow: 'hidden' }}>
-      <ParticleCanvas />
-      <div style={{ position: 'relative', zIndex: 1, height: '100%' }}>
-        <div className="wrap hero-body">
-          <div className="hero-left" ref={heroLeftRef}>
-            <p className="hero-tags">Full-Stack &middot; React &middot; NestJS &middot; Docker</p>
-            <h1>
-              <span className="hero-fn">Wesley</span>
-              <span className="hero-ln">Abdoul</span>
-            </h1>
-            <div className="hero-bar" />
-            <p className="hero-sub">Développeur Full-Stack</p>
-          </div>
-          <div className="avail" ref={availRef}>
-            <div className="avail-ttl">Disponible</div>
-            <div className="avail-sep" />
-            <div className="avail-stack">
-              React &middot; TypeScript<br />
-              NestJS &middot; Prisma<br />
-              Docker &middot; Node.js
-            </div>
-            <a href="#contact" className="avail-cta">→ Discutons</a>
-          </div>
-        </div>
-        <div className="scrl" ref={scrlRef}>
-          <div className="scrl-line" />
-          <span className="scrl-txt">Scroll</span>
-        </div>
+    <section className="hero" id="accueil">
+      <div className="hero__text">
+        <p className="hero__role">Développeur full stack TypeScript</p>
+        <h1 className="hero__name">
+          <span className="ln"><span>Wesley</span></span>
+          <span className="ln"><span className="ln2">Abdoul</span></span>
+        </h1>
+        <p className="hero__lead">
+          Je construis des applications web de bout en bout, de l'interface React à l'API NestJS, jusqu'au conteneur Docker.
+        </p>
+        <p className="hero__links">
+          <a className="btn" href="#projets">Voir les projets</a>
+          <a className="link" href="https://github.com/Wesley971">GitHub</a>
+        </p>
       </div>
+      <div className="hero__bloom" data-bloom="hero" aria-hidden="true" />
     </section>
   )
 }
