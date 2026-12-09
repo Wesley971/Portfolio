@@ -111,6 +111,29 @@ export function setupMotion(): () => void {
     else scrollTo(0, y)
   }))
 
+  // the stacked gallery (phones, small screens): nothing is pinned, so the page scrolls freely under the
+  // finger; each project rises out of the shadow as it comes up, tied to the scroll
+  mm.add(`not all and ${PINNED.replace(' and (prefers-reduced-motion: no-preference)', '')}`, () => {
+    if (reduced) return
+    articles.forEach(a => {
+      const fig = a.querySelector<HTMLElement>('.pj__img')
+      if (!fig) return
+      const back = fig.querySelectorAll('.win')
+      const front = fig.querySelectorAll('.obj .phone, .detail')
+      const phones = fig.classList.contains('scene--phones') ? fig.querySelectorAll('.phone') : []
+      const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: a, start: 'top 92%', end: 'top 35%', scrub: 0.6 } })
+      tl.fromTo(fig, { clipPath: 'inset(14% 8% 0% 8% round 18px)', opacity: 0.2 }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', opacity: 1, duration: 1 }, 0)
+      if (back.length) tl.fromTo(back, { yPercent: 18, scale: 1.06 }, { yPercent: 0, scale: 1, duration: 1 }, 0)
+      if (front.length) tl.fromTo(front, { yPercent: 45, xPercent: 12, rotate: 6 }, { yPercent: 0, xPercent: 0, rotate: 0, duration: 0.9 }, 0.15)
+      if (phones.length) tl.fromTo(phones, { yPercent: 35, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.7, stagger: 0.12 }, 0.05)
+      // the text arrives once, line by line, a little after the picture
+      gsap.from(a.querySelectorAll('.pj__txt > *'), {
+        y: 22, opacity: 0, duration: 0.9, stagger: 0.07, ease: 'expo.out',
+        scrollTrigger: { trigger: a.querySelector('.pj__txt'), start: 'top 88%', toggleActions: 'play none none reverse' },
+      })
+    })
+  })
+
   // reveals on scroll: the method and the contact (another writing than the gallery)
   mm.add(MOTION, () => {
     const E = 'expo.out'
