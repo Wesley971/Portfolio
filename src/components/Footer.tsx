@@ -1,8 +1,8 @@
 export default function Footer() {
   return (
-    <footer>
-      <span>&copy; 2025 Wesley Abdoul</span>
-      <span>Développeur Full-Stack</span>
+    <footer className="foot wrap">
+      <p>Wesley Abdoul, 2026.</p>
+      <p>La fleur est modélisée en code avec Three.js, sans modèle importé.</p>
     </footer>
   )
 }
