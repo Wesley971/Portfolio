@@ -34,7 +34,7 @@ export default function Contact() {
             <CopyButton />
           </li>
           <li>
-            <a href="https://www.linkedin.com/in/wesley-abdoul-ab2b36313/"><small>LinkedIn</small><strong>Wesley Abdoul</strong><span className="arr" aria-hidden="true">↗</span></a>
+            <a href="https://www.linkedin.com/in/wesley-abdoul/"><small>LinkedIn</small><strong>Wesley Abdoul</strong><span className="arr" aria-hidden="true">↗</span></a>
           </li>
           <li>
             <a href="https://github.com/Wesley971"><small>GitHub</small><strong>Wesley971</strong><span className="arr" aria-hidden="true">↗</span></a>

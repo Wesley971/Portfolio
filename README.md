@@ -70,5 +70,5 @@ L'effet du titre « Comprendre avant de coder. » est adapté du moment *liquid-
 ## Contact
 
 - E-mail : abdoulwes@gmail.com
-- LinkedIn : [Wesley Abdoul](https://www.linkedin.com/in/wesley-abdoul-ab2b36313/)
+- LinkedIn : [Wesley Abdoul](https://www.linkedin.com/in/wesley-abdoul/)
 - GitHub : [Wesley971](https://github.com/Wesley971)

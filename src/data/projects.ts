@@ -23,8 +23,8 @@ export type Project = ProjectBase & (
 export const projects: Project[] = [
   {
     name: "Kel'Empreinte",
-    text: "La boutique en ligne d'une créatrice de bijoux faits main, en service depuis novembre 2026\u00a0: catalogue, panier, paiement par carte ou PayPal, facture envoyée par e-mail, et un espace de gestion où elle met ses pièces à jour elle-même.",
-    stack: 'HTML / CSS / JavaScript sans framework / Cloudflare Pages et Functions / D1 / SumUp',
+    text: "La boutique en ligne d'une créatrice de bijoux faits main, ouverte en novembre 2026\u00a0: panier, paiement par carte ou PayPal, facture par e-mail, codes promo et espace de gestion protégé. Plus de 1\u202f300 tests automatisés.",
+    stack: 'JavaScript sans framework / Cloudflare Pages et Functions / D1 / SumUp',
     links: [{ label: 'Le site', href: 'https://kelempreinte.fr/' }],
     scene: 'device',
     win: { src: img('kelempreinte.jpg'), alt: "Kel'Empreinte : l'accueil de la boutique, un nœud papillon en résine et fleurs séchées" },
