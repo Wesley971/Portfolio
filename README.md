@@ -1,118 +1,74 @@
-# Wesley Abdoul — Portfolio
+# Wesley Abdoul, portfolio
 
-A personal portfolio website built with React and TypeScript. Dark-themed, animation-heavy single-page application showcasing projects, tech stack, and contact information.
+Le portfolio de Wesley Abdoul, développeur full stack TypeScript : une page noir et or, avec une fleur d'or en 3D modélisée en code et une galerie de projets épinglée au scroll.
 
-**Live content:** custom cursor, scroll-reveal animations, parallax hero, 3D hover effects on project cards, and active section tracking in the navigation — all built on native browser APIs with no animation library dependency.
+**En ligne : https://wesley971.github.io/Portfolio/**
 
----
+![Accueil du portfolio](docs/accueil.jpg)
 
-## Tech Stack
+## Ce que montre la page
 
-| Layer | Technology |
+- **Accueil.** La fleur d'or (Three.js) tourne sur elle-même, s'ouvre quand on descend et suit légèrement la souris.
+- **Projets.** Sur grand écran, la galerie reste épinglée : la fleur se place à côté de la liste et présente le pétale du projet en cours. Chaque projet sort de l'ombre avec un bord fondu. Sur téléphone, les projets s'empilent.
+- **Méthode et contact.** Les mots montent un à un, des filets d'or se tracent, et le bloc de contact s'ouvre au scroll.
+- **Accessibilité.** Avec « réduire les animations », la page s'affiche sans mouvement. Sans WebGL, une image fixe remplace la fleur.
+
+## Stack
+
+| | |
 |---|---|
-| UI Library | React 18 |
-| Language | TypeScript 5 |
-| Build Tool | Vite 5 |
-| Styling | Vanilla CSS (CSS custom properties, no preprocessor) |
-| Fonts | Cormorant Garamond · DM Sans · Space Mono (Google Fonts) |
-| Animations | IntersectionObserver API · requestAnimationFrame · CSS keyframes |
-| Deployment | GitHub Pages compatible (configurable base URL) |
+| Interface | React 18, TypeScript 5, Vite 5 |
+| 3D | Three.js (fleur procédurale, sans modèle importé), chargé à part |
+| Animation | GSAP ScrollTrigger, Lenis pour le défilement fluide |
+| Styles | CSS seul, jetons de couleur contrôlés par Stylelint |
+| Polices | Bodoni Moda, Host Grotesk (Google Fonts) |
+| Hébergement | GitHub Pages, branche `gh-pages` |
 
----
+## Lancer le projet
 
-## Prerequisites
-
-- **Node.js** ≥ 18
-- **npm** ≥ 9 (comes with Node.js)
-
----
-
-## Installation
+Prérequis : Node.js 18 ou plus.
 
 ```bash
-# 1. Clone the repository
-git clone https://github.com/Wesley971/portfoliowesleyabdoul.git
-cd portfoliowesleyabdoul
-
-# 2. Install dependencies
+git clone https://github.com/Wesley971/Portfolio.git
+cd Portfolio
 npm install
-
-# 3. Start the development server
 npm run dev
 ```
 
-The dev server starts at `http://localhost:5173` by default.
+La page s'ouvre sur `http://localhost:5173/Portfolio/`.
 
----
+## Scripts
 
-## Available Scripts
+| Commande | Rôle |
+|---|---|
+| `npm run dev` | serveur de développement |
+| `npm run build` | vérifie les types (`tsc`) puis construit dans `dist/` |
+| `npm run preview` | sert le build en local |
+| `npm run lint:css` | Stylelint sur `src/index.css` |
+| `npm run deploy` | build, puis publication de `dist/` sur la branche `gh-pages` |
 
-| Script | Command | Description |
-|---|---|---|
-| Dev server | `npm run dev` | Starts Vite dev server with HMR |
-| Build | `npm run build` | Type-checks with `tsc`, then bundles with Vite |
-| Preview | `npm run preview` | Serves the production build locally |
+Le chemin de base du site est fixé dans `vite.config.ts` (`base`).
 
----
-
-## Project Structure
+## Organisation
 
 ```
-portfoliowesleyabdoul/
-├── public/
-│   └── photo.jpg              # Profile photo
-├── src/
-│   ├── components/
-│   │   ├── About.tsx          # Bio, photo, chips, career timeline
-│   │   ├── Contact.tsx        # Email copy-to-clipboard, GitHub & LinkedIn links
-│   │   ├── Cursor.tsx         # Custom animated cursor (replaces native)
-│   │   ├── Footer.tsx         # Copyright footer
-│   │   ├── Hero.tsx           # Landing section with parallax scroll
-│   │   ├── Nav.tsx            # Fixed navigation with active section tracking
-│   │   ├── Projects.tsx       # Project cards grid with 3D hover effect
-│   │   └── Stack.tsx          # Tech stack icon grid
-│   ├── App.tsx                # Root component — composes all sections, scroll reveal
-│   ├── global.d.ts            # TypeScript ambient declarations
-│   ├── index.css              # All styles — design tokens, layouts, animations
-│   └── main.tsx               # React entry point
-├── index.html                 # HTML shell — Google Fonts, meta, root div
-├── vite.config.ts             # Vite config with configurable base URL
-├── tsconfig.json              # TypeScript config (strict, ES2020, react-jsx)
-└── tsconfig.node.json         # TypeScript config for Vite config file
+src/
+├── components/     Header, Hero, Work (galerie), Method, Contact, Footer
+├── data/           projects.ts : les projets montrés
+├── motion/         setupMotion.ts (défilement, galerie, apparitions), liquidType.ts
+├── three/          flower.ts : la fleur en Three.js
+└── index.css       tout le style, jetons en tête
+public/projects/    captures des projets
 ```
 
----
+Pour ajouter ou modifier un projet, tout se passe dans `src/data/projects.ts`. La couronne extérieure de la fleur a cinq pétales, un par projet.
 
-## Environment Variables
+## Crédits
 
-The project supports one optional environment variable:
+L'effet du titre « Comprendre avant de coder. » est adapté du moment *liquid-type* de [Taste Skill](https://github.com/Leonxlnx/taste-skill) (licence MIT, la notice est dans `src/motion/liquidType.ts`).
 
-| Variable | Default | Description |
-|---|---|---|
-| `VITE_BASE_URL` | `/` | Base path for asset URLs — set to the repository name when deploying to GitHub Pages (e.g. `/portfoliowesleyabdoul/`) |
+## Contact
 
-Create a `.env.local` file at the root to override it locally:
-
-```env
-VITE_BASE_URL=/portfoliowesleyabdoul/
-```
-
----
-
-## Features
-
-- **Custom cursor** — gold dot that expands to a ring over interactive elements, animated with `requestAnimationFrame`
-- **Scroll reveal** — sections and cards fade/rise in using `IntersectionObserver` with staggered delays
-- **Parallax hero** — title and availability card move at different speeds on scroll
-- **3D project cards** — perspective transform driven by `mousemove` coordinates
-- **Active nav** — current section highlighted in the navigation via `IntersectionObserver`
-- **Copy email** — one-click clipboard copy with visual feedback
-
----
-
-## Author
-
-**Wesley Abdoul** — Full-Stack Developer  
-GitHub: [github.com/Wesley971](https://github.com/Wesley971)  
-LinkedIn: [linkedin.com/in/wesley-abdoul](https://linkedin.com/in/wesley-abdoul)  
-Email: Abdoulwes@gmail.com
+- E-mail : abdoulwes@gmail.com
+- LinkedIn : [Wesley Abdoul](https://www.linkedin.com/in/wesley-abdoul-ab2b36313/)
+- GitHub : [Wesley971](https://github.com/Wesley971)
