@@ -26,7 +26,7 @@ Le portfolio de Wesley Abdoul, développeur full stack TypeScript : une page noi
 
 ## Lancer le projet
 
-Prérequis : Node.js 18 ou plus.
+Prérequis : Node.js 18 ou plus (20.19 ou plus pour `npm run lint:css`).
 
 ```bash
 git clone https://github.com/Wesley971/Portfolio.git
